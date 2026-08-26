@@ -1,0 +1,7 @@
+# id	serie	question	rendu	verite
+pr00	I	Taille en octets de struct { char a; int b; char c; }	solutions/prediction/ex00/reponse.txt	pr00.sh
+pr01	I	Nombre d'instructions call subsistant en -O2 dans p01.c	solutions/prediction/ex01/reponse.txt	pr01.sh
+pr02	I	Registre 32 bits portant le troisieme argument entier	solutions/prediction/ex02/reponse.txt	pr02.sh
+pr03	I	Valeur de -8 >> 1 sur un int	solutions/prediction/ex03/reponse.txt	pr03.sh
+pr04	I	Les quatre octets de 0x41424344 en memoire, hexa minuscule	solutions/prediction/ex04/reponse.txt	pr04.sh
+pr05	I	La boucle somme 1 a 100 subsiste-t-elle en -O2 ? oui ou non	solutions/prediction/ex05/reponse.txt	pr05.sh
