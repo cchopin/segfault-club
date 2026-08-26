@@ -1,19 +1,22 @@
 # Vos solutions
 
-Un répertoire par exercice, un fichier par fonction. Les chemins attendus sont
-donnés dans [`../SPEC.md`](../SPEC.md) et dans
-[`../moulinette/manifest.tsv`](../moulinette/manifest.tsv).
+Un répertoire par exercice. Les chemins exacts sont donnés par le manifeste :
+
+```sh
+grep '^c02' ../moulinette/manifest.tsv
+```
+
+et détaillés dans [`../SPEC.md`](../SPEC.md).
 
 ```
 solutions/
-├── m01/ex00/rev_putchar.c
-├── m01/ex01/rev_putstr.c
+├── serie-a/ex00/rev_putchar.c      programmation
+├── serie-c/ex02/rev_strcmp.c
 ├── ...
-└── m04/ex03/rev_hexdump.c
+├── analyse/ex00/reponse.txt        analyse de binaires
+├── analyse/ex02/keygen.c
+└── prediction/ex00/reponse.txt     prédiction, une ligne
 ```
 
-Cette arborescence paraît excessive pour des fonctions de dix lignes. Elle rend
-le corpus consultable trois mois plus tard, quand le chapitre 5 demande de
-désassembler tout ce qui précède, et c'est à ce moment-là qu'elle se justifie.
-
-N'écrivez pas de `main` dans ces fichiers : la moulinette fournit le sien.
+N'écrivez pas de `main` dans les fichiers de programmation : le correcteur
+fournit le sien.
