@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Apprendre le C en partant de zéro, en vérifiant chaque notion dans le code machine qu'elle produit. 7 chapitres, 33 leçons, Linux x86-64, avec moulinette de correction automatique.">
 <meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#F1F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161C" media="(prefers-color-scheme: dark)">
 <title>Le C par le désassemblage</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -364,7 +369,7 @@ h2.block-title {
   text-wrap: balance;
 }
 
-.chapter-head .module-note { font-size: 1.01rem; color: var(--ink-2); max-width: var(--col); margin: 0; }
+.chapter-head .chapitre-note { font-size: 1.01rem; color: var(--ink-2); max-width: var(--col); margin: 0; }
 
 /* ---------- leçons ---------- */
 
@@ -473,6 +478,30 @@ pre code { background: none; padding: 0; font-size: inherit; }
 .k { color: var(--code-key); }
 .s { color: var(--code-str); }
 .c { color: var(--code-dim); font-style: italic; }
+
+.mouli {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .1rem .8rem;
+  align-items: baseline;
+  border: 1px dashed var(--rule);
+  border-left: 2px solid var(--accent);
+  border-radius: 3px;
+  padding: .6rem .85rem;
+  background: var(--surface);
+}
+
+.mouli .mid {
+  font-family: var(--f-mono);
+  font-size: .66rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.mouli .mtxt { font-size: .93rem; line-height: 1.45; color: var(--ink-2); }
+.mouli code { font-size: .8em; }
 
 /* ---------- séries ---------- */
 
@@ -697,6 +726,7 @@ td code { font-size: .8em; white-space: nowrap; background: none; padding: 0; co
   body { font-size: 17px; }
   .lesson, .chapter-head { gap: 0 .7rem; }
   .serie-list li { grid-template-columns: 1fr; gap: .15rem; }
+  .mouli { grid-template-columns: 1fr; gap: .25rem; }
   .serie-list li > code,
   .serie-list li > .spec { grid-column: 1; }
   .chapter-head { grid-template-columns: var(--gutter) 1fr; }
@@ -742,6 +772,7 @@ td code { font-size: .8em; white-space: nowrap; background: none; padding: 0; co
       <div class="hero-meta">
         <span><strong>7</strong> chapitres</span>
         <span><strong>33</strong> leçons</span>
+        <span><strong>46</strong> exercices notés</span>
         <span><strong>librev</strong> en fil rouge</span>
         <span>Linux x86-64</span>
         <span>durée visée : <strong>3 mois</strong></span>
@@ -797,15 +828,16 @@ td code { font-size: .8em; white-space: nowrap; background: none; padding: 0; co
 
       <div class="flag col">
         <span class="label">Le fil rouge : librev</span>
-        <p>Comme <em>libft</em> à 42 ou <em>libmy</em> à Epitech, le programme construit une bibliothèque personnelle, fonction par fonction, du chapitre 1 au chapitre 4. Le préfixe est <code>rev_</code>.</p>
+        <p>Comme <em>libft</em> à 42 ou <em>libmy</em> à Epitech, le programme construit une bibliothèque personnelle, fonction par fonction, du chapitre 1 au chapitre 4 : trente-cinq fonctions, du <code>putchar</code> écrit sur <code>write</code> jusqu'à une réécriture de <code>printf</code>. Le préfixe est <code>rev_</code>.</p>
         <p>La différence tient à ce qu'on en fait : <strong>chaque fonction est mise en regard de son équivalent libc dans le désassembleur</strong>, dès qu'elle est écrite et testée. À l'arrivée, une trentaine de fonctions standard sont reconnaissables à leur forme compilée : c'est précisément la compétence qui permet de s'orienter dans un binaire dépouillé, où aucun nom ne subsiste.</p>
         <p class="note">Organisation des fichiers, reprise des piscines : <code>~/rev/m01/ex00/</code>, un répertoire par exercice, un fichier par fonction, un <code>main_test.c</code> à côté. La structure paraît excessive au début ; elle rend le corpus consultable trois mois plus tard, quand le chapitre 5 demande de désassembler tout ce qui précède.</p>
       </div>
 
       <div class="flag col">
-        <span class="label">La moulinette</span>
+        <span class="label">La moulinette et ses trois familles d'exercices</span>
         <p>Les exercices se corrigent automatiquement. Six contrôles par exercice : le fichier existe, il compile sans le moindre avertissement sous <code>-Wall -Wextra -Werror</code>, sa signature correspond au contrat, il n'appelle rien d'interdit, aucune fonction ne dépasse 25 lignes, et le test unitaire passe sous ASan et UBSan.</p>
         <p>Le quatrième contrôle est celui qui relie l'outil au sujet. La contrainte « fonctions autorisées » se vérifie en lisant les <strong>symboles indéfinis du fichier objet</strong> : <code>nm -u</code> révèle tout appel vers l'extérieur, y compris ceux qu'on croyait discrets. La moulinette applique donc la règle en analysant le binaire produit, ce qui est exactement la compétence enseignée ici.</p>
+        <p>Trois familles d'exercices sont notées. La <strong>programmation</strong> construit <em>librev</em>, trente-cinq fonctions confrontées à celles de la libc. L'<strong>analyse</strong> livre des crackmes compilés, dont les sources ne sont volontairement pas publiées : la moulinette ne détient aucun corrigé, c'est le binaire lui-même qui accepte ou refuse ce que vous proposez. La <strong>prédiction</strong> vous demande d'écrire ce que vous attendez avant de compiler, et laisse la chaîne d'outils trancher, sans jamais afficher la bonne réponse.</p>
         <p class="note">Trois façons de la lancer : <code>./moulinette/moulinette.sh</code> sur une machine Linux x86-64, <code>docker run</code> depuis n'importe quel système, ou un simple push sur un dépôt créé à partir du modèle, où le workflow s'en charge et affiche le verdict sur le commit. Tout est dans le <a href="https://github.com/cchopin/segfault-club">dépôt</a>.</p>
       </div>
 
@@ -829,7 +861,7 @@ td code { font-size: .8em; white-space: nowrap; background: none; padding: 0; co
       <div class="mnum">Chapitre 0</div>
       <div>
         <h2>La chaîne d'outils</h2>
-        <p class="module-note">Cinq leçons pour installer l'environnement et comprendre ce qui se passe entre un fichier texte et un programme exécutable. Peu de C à ce stade.</p>
+        <p class="chapitre-note">Cinq leçons pour installer l'environnement et comprendre ce qui se passe entre un fichier texte et un programme exécutable. Peu de C à ce stade.</p>
       </div>
     </div>
 
@@ -1055,7 +1087,7 @@ diff -u add.s sub.s</code></pre>
       <div class="mnum">Chapitre 1</div>
       <div>
         <h2>Le socle du langage</h2>
-        <p class="module-note">Types, calculs, conditions, boucles, fonctions. La série d'exercices ouvre <em>librev</em> : les fonctions d'affichage, écrites sans <code>printf</code>, sur le seul appel système <code>write</code>.</p>
+        <p class="chapitre-note">Types, calculs, conditions, boucles, fonctions. La série d'exercices ouvre <em>librev</em> : les fonctions d'affichage, écrites sans <code>printf</code>, sur le seul appel système <code>write</code>.</p>
       </div>
     </div>
 
@@ -1232,6 +1264,11 @@ diff sortie_rev.txt sortie_libc.txt &amp;&amp; echo "identique"</code></pre>
           <span class="label">Approfondissement</span>
           <p>Trouver une boucle que <code>-O2</code> <em>déroule</em>, dont le corps est recopié plusieurs fois pour réduire le nombre de sauts, sans la supprimer. Le motif est reconnaissable : le même bloc d'instructions se répète avec des décalages différents.</p>
         </div>
+        <div class="mouli">
+          <span class="mid">pr05 · noté</span>
+          <span class="mtxt">La boucle qui somme 1 à 100 subsiste-t-elle en <code>-O2</code>, oui ou non ? Écrivez votre prédiction dans <code>solutions/prediction/ex05/reponse.txt</code>, puis lancez <code>./moulinette/moulinette.sh -e pr05</code>. La moulinette compile pour trancher, et n'affiche jamais la bonne réponse : seulement si la vôtre l'est.</span>
+        </div>
+
       </div>
     </article>
 
@@ -1256,6 +1293,11 @@ diff sortie_rev.txt sortie_libc.txt &amp;&amp; echo "identique"</code></pre>
           <span class="label">Réussi si</span>
           <p>Devant une fonction inconnue en assembleur, il est possible d'estimer son nombre d'arguments en repérant quels registres elle lit avant de les avoir écrits.</p>
         </div>
+        <div class="mouli">
+          <span class="mid">pr02 · noté</span>
+          <span class="mtxt">Quel registre 32 bits porte le troisième argument entier ? Écrivez votre prédiction dans <code>solutions/prediction/ex02/reponse.txt</code>, puis lancez <code>./moulinette/moulinette.sh -e pr02</code>. La moulinette compile pour trancher, et n'affiche jamais la bonne réponse : seulement si la vôtre l'est.</span>
+        </div>
+
       </div>
     </article>
 
@@ -1294,7 +1336,7 @@ strings ./crackme_v1 | grep -i hunter</code></pre>
       <div class="mnum">Chapitre 2</div>
       <div>
         <h2>La mémoire</h2>
-        <p class="module-note">Le C présente un intérêt pour l'analyse de binaires parce qu'il donne un accès direct à la mémoire. Ce chapitre contient la série la plus longue de <em>librev</em> : les fonctions de chaînes, qui sont aussi celles que l'on cherche en premier dans un crackme.</p>
+        <p class="chapitre-note">Le C présente un intérêt pour l'analyse de binaires parce qu'il donne un accès direct à la mémoire. Ce chapitre contient la série la plus longue de <em>librev</em> : les fonctions de chaînes, qui sont aussi celles que l'on cherche en premier dans un crackme.</p>
       </div>
     </div>
 
@@ -1481,7 +1523,7 @@ valgrind --leak-check=full ./tas_plain</code></pre>
       <div class="mnum">Chapitre 3</div>
       <div>
         <h2>Structurer les données</h2>
-        <p class="module-note">Ce chapitre marque la différence entre lire de l'assembleur et comprendre un programme. La reconstruction des structures de données constitue l'essentiel du travail d'analyse.</p>
+        <p class="chapitre-note">Ce chapitre marque la différence entre lire de l'assembleur et comprendre un programme. La reconstruction des structures de données constitue l'essentiel du travail d'analyse.</p>
       </div>
     </div>
 
@@ -1514,6 +1556,16 @@ printf(<span class="s">"taille %zu | a=%zu b=%zu c=%zu\n"</span>,
           <span class="label">Observer</span>
           <p>Un accès <code>s-&gt;b</code> devient <code>mov eax, [rdi+4]</code>. <strong>Des offsets constants et répétés sur un même pointeur signalent une structure.</strong></p>
         </div>
+        <div class="mouli">
+          <span class="mid">pr00 · noté</span>
+          <span class="mtxt">Que vaut <code>sizeof</code> pour <code>struct { char a; int b; char c; }</code> ? Écrivez votre prédiction dans <code>solutions/prediction/ex00/reponse.txt</code>, puis lancez <code>./moulinette/moulinette.sh -e pr00</code>. La moulinette compile pour trancher, et n'affiche jamais la bonne réponse : seulement si la vôtre l'est.</span>
+        </div>
+
+        <div class="mouli">
+          <span class="mid">an04 · noté</span>
+          <span class="mtxt">Premier exercice d'analyse noté. <code>crackmes/cm04</code> lit un fichier de 64 octets et n'accepte que si l'en-tête est correctement formé. Aucune indication sur sa composition : il faut la retrouver au désassembleur, puis fabriquer le fichier dans <code>solutions/analyse/ex04/entete.bin</code>. La moulinette se contente de soumettre votre fichier au binaire, qui répond lui-même.</span>
+        </div>
+
       </div>
     </article>
 
@@ -1552,6 +1604,11 @@ printf(<span class="s">"taille %zu | a=%zu b=%zu c=%zu\n"</span>,
           <span class="label">Observer</span>
           <p>L'appel devient <code>call rax</code> au lieu de <code>call &lt;nom&gt;</code> : la destination n'est plus inscrite dans l'instruction, elle est calculée à l'exécution. <strong>C'est ce qui complique l'analyse du C++</strong>, dont les méthodes virtuelles passent toutes par ce mécanisme, et qui empêche le désassembleur d'établir le graphe d'appels.</p>
         </div>
+        <div class="mouli">
+          <span class="mid">série E · 8 exercices</span>
+          <span class="mtxt">La série E complète <em>librev</em> avec l'allocation et les structures chaînées : <code>rev_substr</code>, <code>rev_strjoin</code>, <code>rev_split</code>, puis une liste chaînée entière (<code>rev_lstnew</code>, <code>rev_lstadd_back</code>, <code>rev_lstsize</code>, <code>rev_lstclear</code>, <code>rev_lstmap</code>). Les deux dernières prennent une fonction en argument, c'est-à-dire exactement le mécanisme de cette leçon. Prototypes et cas limites dans <code>SPEC.md</code>.</span>
+        </div>
+
       </div>
     </article>
 
@@ -1581,6 +1638,11 @@ nm librev.a | grep ' T ' | wc -l   <span class="c"># fonctions exportées</span>
 nm librev.a &gt; sym_apres.txt
 diff sym_avant.txt sym_apres.txt</code></pre>
         <p class="note">C'est une première mesure de durcissement contre l'analyse : moins de symboles exportés, moins de points d'appui pour qui ouvre le binaire. <code>readelf -s rev_strlen.o</code> donne la même information avec plus de détail sur le format ELF.</p>
+        <div class="mouli">
+          <span class="mid">g00 · projet</span>
+          <span class="mtxt"><strong>rev_printf.</strong> Réécrire <code>printf</code> avec <code>%c %s %d %i %u %x %X %%</code>, sans drapeau ni largeur, en utilisant <code>stdarg.h</code> pour les arguments variables. C'est le projet le plus rentable de tout le programme : dans un binaire, un appel à <code>printf</code> se reconnaît à la forme de sa chaîne de format et au nombre d'arguments passés, et l'avoir écrit soi-même change la lecture. Le test confronte chaque conversion à la vraie <code>printf</code>, sortie et valeur de retour comprises.</span>
+        </div>
+
       </div>
     </article>
   </section>
@@ -1591,7 +1653,7 @@ diff sym_avant.txt sym_apres.txt</code></pre>
       <div class="mnum">Chapitre 4</div>
       <div>
         <h2>Le niveau bit</h2>
-        <p class="module-note">Chapitre court. Les protections rencontrées dans les crackmes de niveau débutant reposent sur quatre opérateurs, couverts ici. La série produit l'outil de vidage hexadécimal qui servira au chapitre 5.</p>
+        <p class="chapitre-note">Chapitre court. Les protections rencontrées dans les crackmes de niveau débutant reposent sur quatre opérateurs, couverts ici. La série produit l'outil de vidage hexadécimal qui servira au chapitre 5.</p>
       </div>
     </div>
 
@@ -1622,6 +1684,11 @@ diff sym_avant.txt sym_apres.txt</code></pre>
           <span class="label">Exercice : établir la différence entre <code>shr</code> et <code>sar</code></span>
           <p>Écrire un programme qui affiche <code>-8 &gt;&gt; 1</code> sur un <code>int</code>, puis le décalage du même motif binaire dans un <code>unsigned int</code>. Les deux valeurs diffèrent. Placer les deux fonctions sur Godbolt : l'une produit <code>sar</code>, l'autre <code>shr</code>. La sortie du programme et l'assembleur donnent la même réponse par deux chemins indépendants.</p>
         </div>
+        <div class="mouli">
+          <span class="mid">pr03 · noté</span>
+          <span class="mtxt">Que vaut <code>-8 &gt;&gt; 1</code> sur un <code>int</code> ? Écrivez votre prédiction dans <code>solutions/prediction/ex03/reponse.txt</code>, puis lancez <code>./moulinette/moulinette.sh -e pr03</code>. La moulinette compile pour trancher, et n'affiche jamais la bonne réponse : seulement si la vôtre l'est.</span>
+        </div>
+
       </div>
     </article>
 
@@ -1649,6 +1716,11 @@ diff sym_avant.txt sym_apres.txt</code></pre>
           <span class="label">Observer</span>
           <p>Un <code>shr</code> suivi d'un <code>and 0x1f</code> constitue le motif standard d'extraction de champ. Il apparaît dans tout code manipulant des protocoles réseau, des formats de fichiers ou des drapeaux de permissions.</p>
         </div>
+        <div class="mouli">
+          <span class="mid">série F · 5 exercices</span>
+          <span class="mtxt">La série F est l'outillage que vous réutiliserez en CTF : <code>rev_xor_buf</code>, <code>rev_rotn</code>, <code>rev_base64_encode</code>, <code>rev_base64_decode</code> et <code>rev_crc32</code>. Le base64 n'est rien d'autre qu'un découpage en champs de six bits, et le CRC un enchaînement de décalages et de XOR : les deux prolongent directement cette leçon. Les tests s'appuient sur les vecteurs de la RFC 4648 et sur les constantes de zlib.</span>
+        </div>
+
       </div>
     </article>
 
@@ -1675,6 +1747,11 @@ strings ./crackme_v2 | grep -i hunter   <span class="c"># plus aucun résultat</
           <span class="label">Portée de la leçon</span>
           <p>Premier exercice d'analyse complet : une protection est posée puis levée, avec un outil écrit pour l'occasion. Deux à trois sessions peuvent y être consacrées. Le chapitre 5 est une extension de cette démarche.</p>
         </div>
+        <div class="mouli">
+          <span class="mid">an01 · noté</span>
+          <span class="mtxt"><code>crackmes/cm01</code> applique exactement la protection que vous venez de poser : mot de passe stocké XORé, déchiffré en mémoire au moment de la comparaison. Retrouvez-le et écrivez-le dans <code>solutions/analyse/ex01/reponse.txt</code>. Votre <code>xorfind</code> devrait suffire ; <code>ltrace</code> aussi, au chapitre suivant.</span>
+        </div>
+
       </div>
     </article>
 
@@ -1697,6 +1774,11 @@ strings ./crackme_v2 | grep -i hunter   <span class="c"># plus aucun résultat</
           <span class="label">Observer</span>
           <p>Dans un vidage hexadécimal, la séquence <code>44 43 42 41</code> correspond au nombre <code>0x41424344</code>. Cette inversion est une source d'erreurs fréquente en analyse.</p>
         </div>
+        <div class="mouli">
+          <span class="mid">pr04 · noté</span>
+          <span class="mtxt">Quels sont les quatre octets de <code>0x41424344</code> en mémoire, en hexadécimal minuscule séparé par des espaces ? Écrivez votre prédiction dans <code>solutions/prediction/ex04/reponse.txt</code>, puis lancez <code>./moulinette/moulinette.sh -e pr04</code>. La moulinette compile pour trancher, et n'affiche jamais la bonne réponse : seulement si la vôtre l'est.</span>
+        </div>
+
       </div>
     </article>
   </section>
@@ -1707,7 +1789,7 @@ strings ./crackme_v2 | grep -i hunter   <span class="c"># plus aucun résultat</
       <div class="mnum">Chapitre 5</div>
       <div>
         <h2>L'analyse de binaires</h2>
-        <p class="module-note">La perspective s'inverse : les binaires ouverts sont ceux des chapitres précédents, sans consulter le source. Tout ce qui a été écrit depuis trois mois devient matière première.</p>
+        <p class="chapitre-note">La perspective s'inverse : les binaires ouverts sont ceux des chapitres précédents, sans consulter le source. Tout ce qui a été écrit depuis trois mois devient matière première.</p>
       </div>
     </div>
 
@@ -1750,6 +1832,11 @@ strings ./crackme_v2 | grep -i hunter   <span class="c"># plus aucun résultat</
         </div>
         <pre><code>ltrace ./crackme_v1 essai 2&gt;&amp;1 | grep strcmp
 strace -e trace=write ./crackme_v1 essai</code></pre>
+        <div class="mouli">
+          <span class="mid">an00 · noté</span>
+          <span class="mtxt"><code>crackmes/cm00</code> est le cas le plus simple qui soit : le mot de passe est stocké en clair. Trouvez-le avec les outils de cette leçon et écrivez-le dans <code>solutions/analyse/ex00/reponse.txt</code>. Comptez quelques secondes, et retenez que ce cas se rencontre pour de vrai.</span>
+        </div>
+
       </div>
     </article>
 
@@ -1815,6 +1902,11 @@ diff -u s_O0.s s_O2.s | less</code></pre>
         <pre><code>cc -S -O2 -masm=intel prog.c -o prog.s
 grep -c '^rev_petite:' prog.s   <span class="c"># 0 si la fonction a été absorbée</span></code></pre>
         <p class="note">La modifier ensuite d'un caractère pour qu'elle subsiste, en prendre l'adresse, ajouter <code>__attribute__((noinline))</code>, et recompter. Chaque essai donne 0 ou 1, sans place pour l'interprétation.</p>
+        <div class="mouli">
+          <span class="mid">pr01 · noté</span>
+          <span class="mtxt">Combien d'instructions <code>call</code> subsistent en <code>-O2</code> dans <code>moulinette/prediction/fixtures/p01.c</code> ? Écrivez votre prédiction dans <code>solutions/prediction/ex01/reponse.txt</code>, puis lancez <code>./moulinette/moulinette.sh -e pr01</code>. La moulinette compile pour trancher, et n'affiche jamais la bonne réponse : seulement si la vôtre l'est.</span>
+        </div>
+
       </div>
     </article>
 
@@ -1919,6 +2011,11 @@ file crackme_v3   <span class="c"># doit annoncer statically linked, stripped</s
         <pre><code><span class="k">for</span> i <span class="k">in</span> $(seq 1000); <span class="k">do</span>
   ./crackme_v3 "$(./keygen $i)"
 <span class="k">done</span> | grep -c "accès autorisé"   <span class="c"># attendu : 1000</span></code></pre>
+        <div class="mouli">
+          <span class="mid">an02 · noté</span>
+          <span class="mtxt"><code>crackmes/cm02</code> ne compare aucune chaîne : il transforme la saisie et confronte le résultat à une constante. Écrivez <code>solutions/analyse/ex02/keygen.c</code>, qui reçoit un index en argument et affiche un mot de passe valide. La moulinette en génère deux cents, les soumet toutes, et exige qu'elles soient toutes acceptées et suffisamment variées : un générateur qui répète la même clé prouve que vous en avez trouvé une, pas que vous avez compris l'équation.</span>
+        </div>
+
       </div>
     </article>
 
@@ -1950,6 +2047,11 @@ cmp -l crackme_v3 patch        <span class="c"># doit lister exactement une diff
           <span class="label">Remarque</span>
           <p>La modification du binaire et le générateur de clés sont deux réponses valides à la même question. La première produit le résultat, le second démontre la compréhension. Les épreuves de CTF demandent généralement le second ; l'analyse opérationnelle se contente souvent de la première.</p>
         </div>
+        <div class="mouli">
+          <span class="mid">an03 · noté</span>
+          <span class="mtxt"><code>crackmes/cm03</code> vérifie la saisie sans le moindre appel de bibliothèque : rien ne trahit la valeur attendue, la décision tient à un seul saut conditionnel. Produisez <code>solutions/analyse/ex03/patch</code>, une copie modifiée qui accepte n'importe quelle saisie, <strong>en changeant un seul octet</strong>. La moulinette compare les deux fichiers octet à octet, puis soumet trois saisies au hasard.</span>
+        </div>
+
       </div>
     </article>
   </section>
@@ -1960,7 +2062,7 @@ cmp -l crackme_v3 patch        <span class="c"># doit lister exactement une diff
       <div class="mnum">Chapitre 6</div>
       <div>
         <h2>Poursuivre</h2>
-        <p class="module-note">À partir d'ici, la progression passe par la pratique. Les terrains ci-dessous sont classés par difficulté croissante.</p>
+        <p class="chapitre-note">À partir d'ici, la progression passe par la pratique. Les terrains ci-dessous sont classés par difficulté croissante.</p>
       </div>
     </div>
 
