@@ -1,9 +1,9 @@
 # Licence du contenu pédagogique
 
-Le **code** de ce dépôt — la moulinette, les tests, les fichiers de
-configuration — est sous licence MIT, dont le texte est dans `LICENSE`.
+Le **code** de ce dépôt : la moulinette, les tests, les fichiers de
+configuration : est sous licence MIT, dont le texte est dans `LICENSE`.
 
-Le **contenu pédagogique** — le programme dans `docs/`, `SPEC.md`, les énoncés —
+Le **contenu pédagogique**, le programme dans `docs/`, `SPEC.md`, les énoncés,
 est mis à disposition selon les termes de la licence
 [Creative Commons Attribution - Partage dans les Mêmes Conditions 4.0
 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).

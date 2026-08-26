@@ -22,24 +22,24 @@ input, button, textarea, select { font: inherit; color: inherit; }
 table { border-collapse: collapse; }
 
 :root {
-  --ground:      #F1F2F7;
-  --surface:     #FBFBFD;
-  --sunk:        #E6E8F0;
-  --ink:         #14161D;
-  --ink-2:       #454B5B;
-  --ink-3:       #767D90;
-  --rule:        #D4D7E3;
-  --rule-soft:   #E2E5EE;
-  --accent:      #9C5C08;
-  --accent-2:    #B87516;
-  --code-key:    #7A3E9C;
-  --code-str:    #1F6B54;
-  --code-dim:    #8A8FA0;
-  --shadow:      0 1px 2px rgba(20, 22, 29, .05), 0 8px 24px -16px rgba(20, 22, 29, .28);
+  --ground:     #F1F2F7;
+  --surface:    #FBFBFD;
+  --sunk:       #E6E8F0;
+  --ink:        #14161D;
+  --ink-2:      #454B5B;
+  --ink-3:      #767D90;
+  --rule:       #D4D7E3;
+  --rule-soft:  #E2E5EE;
+  --accent:     #9C5C08;
+  --accent-2:   #B87516;
+  --code-key:   #7A3E9C;
+  --code-str:   #1F6B54;
+  --code-dim:   #8A8FA0;
+  --shadow:     0 1px 2px rgba(20, 22, 29, .05), 0 8px 24px -16px rgba(20, 22, 29, .28);
 
   --f-display: "Martian Mono", ui-monospace, monospace;
-  --f-body:    "Newsreader", Georgia, "Times New Roman", serif;
-  --f-mono:    "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --f-body:   "Newsreader", Georgia, "Times New Roman", serif;
+  --f-mono:   "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --col: 68ch;
   --gutter: 5.25rem;
@@ -47,38 +47,38 @@ table { border-collapse: collapse; }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ground:      #14161C;
-    --surface:     #1A1D25;
-    --sunk:        #0E1015;
-    --ink:         #E6E8EF;
-    --ink-2:       #A9AFBF;
-    --ink-3:       #79808F;
-    --rule:        #2B2F3B;
-    --rule-soft:   #23262F;
-    --accent:      #E5A244;
-    --accent-2:    #F0B868;
-    --code-key:    #C79BE0;
-    --code-str:    #7FCDAE;
-    --code-dim:    #6C7383;
-    --shadow:      0 1px 2px rgba(0,0,0,.4), 0 10px 30px -18px rgba(0,0,0,.8);
+    --ground:     #14161C;
+    --surface:    #1A1D25;
+    --sunk:       #0E1015;
+    --ink:        #E6E8EF;
+    --ink-2:      #A9AFBF;
+    --ink-3:      #79808F;
+    --rule:       #2B2F3B;
+    --rule-soft:  #23262F;
+    --accent:     #E5A244;
+    --accent-2:   #F0B868;
+    --code-key:   #C79BE0;
+    --code-str:   #7FCDAE;
+    --code-dim:   #6C7383;
+    --shadow:     0 1px 2px rgba(0,0,0,.4), 0 10px 30px -18px rgba(0,0,0,.8);
   }
 }
 
 :root[data-theme="dark"] {
-  --ground:      #14161C;
-  --surface:     #1A1D25;
-  --sunk:        #0E1015;
-  --ink:         #E6E8EF;
-  --ink-2:       #A9AFBF;
-  --ink-3:       #79808F;
-  --rule:        #2B2F3B;
-  --rule-soft:   #23262F;
-  --accent:      #E5A244;
-  --accent-2:    #F0B868;
-  --code-key:    #C79BE0;
-  --code-str:    #7FCDAE;
-  --code-dim:    #6C7383;
-  --shadow:      0 1px 2px rgba(0,0,0,.4), 0 10px 30px -18px rgba(0,0,0,.8);
+  --ground:     #14161C;
+  --surface:    #1A1D25;
+  --sunk:       #0E1015;
+  --ink:        #E6E8EF;
+  --ink-2:      #A9AFBF;
+  --ink-3:      #79808F;
+  --rule:       #2B2F3B;
+  --rule-soft:  #23262F;
+  --accent:     #E5A244;
+  --accent-2:   #F0B868;
+  --code-key:   #C79BE0;
+  --code-str:   #7FCDAE;
+  --code-dim:   #6C7383;
+  --shadow:     0 1px 2px rgba(0,0,0,.4), 0 10px 30px -18px rgba(0,0,0,.8);
 }
 
 * { box-sizing: border-box; }
@@ -320,7 +320,7 @@ h2.block-title {
 .rules li { font-size: 1rem; line-height: 1.5; color: var(--ink-2); padding-left: 1.5rem; position: relative; }
 
 .rules li::before {
-  content: "—";
+  content: " : ";
   position: absolute;
   left: 0;
   color: var(--accent);
@@ -769,8 +769,8 @@ td code { font-size: .8em; white-space: nowrap; background: none; padding: 0; co
       </div>
 
       <div class="flag col">
-        <span class="label">Environnement — une seule machine, une seule architecture</span>
-        <p>Tout le programme se déroule sur une <strong>machine Linux x86-64</strong> — serveur distant, machine virtuelle ou conteneur, peu importe. Ce choix n'est pas une commodité, il supprime trois sources de confusion : un seul jeu d'instructions à apprendre, un seul format de binaire (ELF), un seul débogueur (gdb).</p>
+        <span class="label">Environnement : une seule machine, une seule architecture</span>
+        <p>Tout le programme se déroule sur une <strong>machine Linux x86-64</strong>, serveur distant, machine virtuelle ou conteneur, peu importe. Ce choix n'est pas une commodité, il supprime trois sources de confusion : un seul jeu d'instructions à apprendre, un seul format de binaire (ELF), un seul débogueur (gdb).</p>
         <p>Bénéfice direct : réglé sur <em>x86-64 gcc</em>, Godbolt produit exactement le même assembleur que votre machine. Ce que vous lisez dans le navigateur est ce que vous obtenez en local, à l'instruction près.</p>
         <p class="note">C'est aussi le terrain de référence de la discipline : les CTF, les crackmes et les malwares analysés en apprentissage sont en x86-64, sous ELF ou PE. Rien n'empêche d'éditer depuis un autre système ; seule la compilation se fait sur la machine Linux.</p>
       </div>
@@ -784,21 +784,21 @@ td code { font-size: .8em; white-space: nowrap; background: none; padding: 0; co
           <li><strong>Test systématique.</strong> Chaque fonction est livrée avec un <code>main</code> qui la compare à la version de la libc, sur des cas limites et en volume. C'est la moulinette, en local, et c'est le mécanisme de vérification du programme.</li>
           <li><strong>Soutenance différée.</strong> À 42 comme à Epitech, il faut défendre son code devant un pair. Version adaptée ici : une semaine après, rouvrir le binaire de l'exercice dans le désassembleur et retrouver l'algorithme sans le source.</li>
         </ul>
-        <p class="note">Deux règles de forme, reprises de la norme 42 pour des raisons propres à l'objectif : <strong>une fonction ne dépasse pas 25 lignes</strong>, parce qu'une trame d'appel courte se lit d'un coup d'œil au désassembleur ; et <strong>pas de <code>printf</code> dans les séries</strong>, pour que les binaires produits reposent sur <code>write</code>, c'est-à-dire sur un appel système nu — exactement ce que l'on rencontre dans un binaire statique dépouillé.</p>
+        <p class="note">Deux règles de forme, reprises de la norme 42 pour des raisons propres à l'objectif : <strong>une fonction ne dépasse pas 25 lignes</strong>, parce qu'une trame d'appel courte se lit d'un coup d'œil au désassembleur ; et <strong>pas de <code>printf</code> dans les séries</strong>, pour que les binaires produits reposent sur <code>write</code>, c'est-à-dire sur un appel système nu : exactement ce que l'on rencontre dans un binaire statique dépouillé.</p>
       </div>
 
       <div class="flag col">
         <span class="label">Le fil rouge : librev</span>
         <p>Comme <em>libft</em> à 42 ou <em>libmy</em> à Epitech, le programme construit une bibliothèque personnelle, fonction par fonction, du chapitre 1 au chapitre 4. Le préfixe est <code>rev_</code>.</p>
-        <p>La différence tient à ce qu'on en fait : <strong>chaque fonction est mise en regard de son équivalent libc dans le désassembleur</strong>, dès qu'elle est écrite et testée. À l'arrivée, une trentaine de fonctions standard sont reconnaissables à leur forme compilée — c'est précisément la compétence qui permet de s'orienter dans un binaire dépouillé, où aucun nom ne subsiste.</p>
+        <p>La différence tient à ce qu'on en fait : <strong>chaque fonction est mise en regard de son équivalent libc dans le désassembleur</strong>, dès qu'elle est écrite et testée. À l'arrivée, une trentaine de fonctions standard sont reconnaissables à leur forme compilée : c'est précisément la compétence qui permet de s'orienter dans un binaire dépouillé, où aucun nom ne subsiste.</p>
         <p class="note">Organisation des fichiers, reprise des piscines : <code>~/rev/m01/ex00/</code>, un répertoire par exercice, un fichier par fonction, un <code>main_test.c</code> à côté. La structure paraît excessive au début ; elle rend le corpus consultable trois mois plus tard, quand le chapitre 5 demande de désassembler tout ce qui précède.</p>
       </div>
 
       <div class="flag col">
         <span class="label">La moulinette</span>
         <p>Les exercices se corrigent automatiquement. Six contrôles par exercice : le fichier existe, il compile sans le moindre avertissement sous <code>-Wall -Wextra -Werror</code>, sa signature correspond au contrat, il n'appelle rien d'interdit, aucune fonction ne dépasse 25 lignes, et le test unitaire passe sous ASan et UBSan.</p>
-        <p>Le quatrième contrôle est celui qui relie l'outil au sujet. La contrainte « fonctions autorisées » se vérifie en lisant les <strong>symboles indéfinis du fichier objet</strong> — <code>nm -u</code> révèle tout appel vers l'extérieur, y compris ceux qu'on croyait discrets. La moulinette applique donc la règle en analysant le binaire produit, ce qui est exactement la compétence enseignée ici.</p>
-        <p class="note">Trois façons de la lancer : <code>./moulinette/moulinette.sh</code> sur une machine Linux x86-64, <code>docker run</code> depuis n'importe quel système, ou un simple push sur un dépôt créé à partir du modèle — le workflow s'en charge et affiche le verdict sur le commit. Tout est dans le <a href="https://github.com/cchopin/segfault-club">dépôt</a>.</p>
+        <p>Le quatrième contrôle est celui qui relie l'outil au sujet. La contrainte « fonctions autorisées » se vérifie en lisant les <strong>symboles indéfinis du fichier objet</strong> : <code>nm -u</code> révèle tout appel vers l'extérieur, y compris ceux qu'on croyait discrets. La moulinette applique donc la règle en analysant le binaire produit, ce qui est exactement la compétence enseignée ici.</p>
+        <p class="note">Trois façons de la lancer : <code>./moulinette/moulinette.sh</code> sur une machine Linux x86-64, <code>docker run</code> depuis n'importe quel système, ou un simple push sur un dépôt créé à partir du modèle, où le workflow s'en charge et affiche le verdict sur le commit. Tout est dans le <a href="https://github.com/cchopin/segfault-club">dépôt</a>.</p>
       </div>
 
       <div class="rules">
@@ -806,7 +806,7 @@ td code { font-size: .8em; white-space: nowrap; background: none; padding: 0; co
         <ul>
           <li><strong>Toujours <code>-Wall -Wextra</code>.</strong> Un avertissement ignoré est un défaut à venir. En C, le compilateur est le principal mécanisme de contrôle disponible.</li>
           <li><strong>Toute question posée ici est accompagnée de sa vérification.</strong> Chaque exercice indique la commande, le test ou l'avertissement qui donne la réponse. Une hypothèse que la machine n'a pas confirmée ne compte pas comme acquise.</li>
-          <li><strong>Pas de solution avant vingt minutes de recherche.</strong> Chercher soi-même fait partie de la compétence visée — mais chercher sans jamais vérifier ne l'est pas.</li>
+          <li><strong>Pas de solution avant vingt minutes de recherche.</strong> Chercher soi-même fait partie de la compétence visée, mais chercher sans jamais vérifier ne l'est pas.</li>
           <li><strong>Un répertoire par exercice, conservé.</strong> Ces fichiers sont réutilisés au chapitre 5 comme cibles de désassemblage.</li>
           <li><strong>Une leçon par session, trois à quatre sessions par semaine.</strong> Accélérer le rythme réduit la rétention sans réduire la durée totale.</li>
         </ul>
@@ -839,15 +839,15 @@ cc --version
 uname -m                       <span class="c"># doit répondre x86_64</span>
 
 mkdir -p ~/rev/m00/ex00 &amp;&amp; cd ~/rev/m00/ex00</code></pre>
-        <p class="note">Sur Fedora : <code>sudo dnf group install development-tools</code>. Sur Arch : <code>sudo pacman -S base-devel gdb</code>. Côté confort de session, <code>tmux</code> évite de perdre le travail en cas de coupure ssh — <code>tmux new -s rev</code>, puis <code>tmux attach -t rev</code>.</p>
+        <p class="note">Sur Fedora : <code>sudo dnf group install development-tools</code>. Sur Arch : <code>sudo pacman -S base-devel gdb</code>. Côté confort de session, <code>tmux</code> évite de perdre le travail en cas de coupure ssh : <code>tmux new -s rev</code>, puis <code>tmux attach -t rev</code>.</p>
         <div class="bit hot">
-          <span class="label">Exercice — faire dire au compilateur ce qu'il sait</span>
+          <span class="label">Exercice : faire dire au compilateur ce qu'il sait</span>
           <p>Un compilateur définit d'office un lot de macros décrivant sa version, la machine cible et le système. Plutôt que de les supposer, les afficher :</p>
         </div>
         <pre><code>cc -dM -E - &lt; /dev/null | sort | less
 cc -dM -E - &lt; /dev/null | grep -E '__GNUC__|__VERSION__|__x86_64__|__linux__'</code></pre>
         <div class="bit hot">
-          <span class="label">Exercice — les exploiter depuis le C</span>
+          <span class="label">Exercice : les exploiter depuis le C</span>
           <p>Écrire <code>ident.c</code>, qui affiche la version du compilateur, l'architecture et la date de compilation, en s'appuyant sur <code>__VERSION__</code>, <code>__x86_64__</code> et <code>__DATE__</code>. Recompiler avec <code>-m32</code> après avoir installé <code>gcc-multilib</code>, et constater que la ligne d'architecture change.</p>
         </div>
         <div class="bit">
@@ -874,7 +874,7 @@ cc -dM -E - &lt; /dev/null | grep -E '__GNUC__|__VERSION__|__x86_64__|__linux__'
         <pre><code>cc -Wall -Wextra hello.c -o hello
 ./hello</code></pre>
         <div class="bit hot">
-          <span class="label">Exercice — provoquer les erreurs</span>
+          <span class="label">Exercice : provoquer les erreurs</span>
           <p>Appliquer ces cinq modifications une par une, compiler à chaque fois, et lire le message en entier avant de corriger :</p>
           <ul>
             <li>supprimer le point-virgule après <code>printf</code> ;</li>
@@ -885,12 +885,12 @@ cc -dM -E - &lt; /dev/null | grep -E '__GNUC__|__VERSION__|__x86_64__|__linux__'
           </ul>
         </div>
         <div class="bit">
-          <span class="label">Vérification — quelle étape a produit l'erreur</span>
+          <span class="label">Vérification : quelle étape a produit l'erreur</span>
           <p>Les cas 3 et 4 ne viennent pas du même endroit. Pour le déterminer sans supposition, recompiler chacun avec <code>-c</code>, qui arrête la chaîne avant l'édition de liens :</p>
         </div>
         <pre><code>cc -Wall -Wextra -c casse.c -o casse.o   <span class="c"># compilation seule</span>
 cc -Wall -Wextra    casse.c -o casse     <span class="c"># chaîne complète</span></code></pre>
-        <p class="note">Une erreur qui subsiste avec <code>-c</code> vient du compilateur. Une erreur qui n'apparaît que sans <code>-c</code> vient de l'éditeur de liens — et le message la nomme : <code>undefined reference to 'Printf'</code>. La distinction resservira au chapitre 3 sur les symboles.</p>
+        <p class="note">Une erreur qui subsiste avec <code>-c</code> vient du compilateur. Une erreur qui n'apparaît que sans <code>-c</code> vient de l'éditeur de liens, et le message la nomme : <code>undefined reference to 'Printf'</code>. La distinction resservira au chapitre 3 sur les symboles.</p>
         <div class="bit hot">
           <span class="label">Exercice</span>
           <p>Compiler sans <code>-o</code> et constater le résultat :</p>
@@ -913,10 +913,10 @@ ls -l
         <div class="bit">
           <span class="label">Les quatre étapes</span>
           <ul>
-            <li><strong>Préprocesseur</strong> — traite les lignes commençant par <code>#</code> : insertion des fichiers inclus, expansion des macros. Sortie : du C.</li>
-            <li><strong>Compilation</strong> — traduit le C en assembleur textuel. Sortie : un <code>.s</code>.</li>
-            <li><strong>Assemblage</strong> — traduit l'assembleur en code machine. Sortie : un <code>.o</code>, binaire et incomplet.</li>
-            <li><strong>Édition de liens</strong> — assemble les <code>.o</code> entre eux et avec les bibliothèques du système, résout les adresses. Sortie : l'exécutable.</li>
+            <li><strong>Préprocesseur</strong>, traite les lignes commençant par <code>#</code> : insertion des fichiers inclus, expansion des macros. Sortie : du C.</li>
+            <li><strong>Compilation</strong>, traduit le C en assembleur textuel. Sortie : un <code>.s</code>.</li>
+            <li><strong>Assemblage</strong>, traduit l'assembleur en code machine. Sortie : un <code>.o</code>, binaire et incomplet.</li>
+            <li><strong>Édition de liens</strong>, assemble les <code>.o</code> entre eux et avec les bibliothèques du système, résout les adresses. Sortie : l'exécutable.</li>
           </ul>
         </div>
         <div class="bit hot">
@@ -930,7 +930,7 @@ cc hello.o   -o hello      <span class="c"># édition de liens</span>
 
 wc -l hello.c hello.i</code></pre>
         <div class="bit">
-          <span class="label">Vérification — d'où viennent les lignes ajoutées</span>
+          <span class="label">Vérification : d'où viennent les lignes ajoutées</span>
           <p>Le rapport entre les deux nombres surprend. Plutôt que de l'interpréter, obtenir la liste exacte des fichiers insérés :</p>
         </div>
         <pre><code>grep '^# ' hello.i | awk '{print $3}' | sort -u   <span class="c"># les fichiers réellement inclus</span>
@@ -938,19 +938,19 @@ grep -n 'printf' hello.i | head                  <span class="c"># la déclarati
         <div class="bit hot">
           <span class="label">Les options utiles</span>
           <ul>
-            <li><code>-o nom</code> — nomme le fichier de sortie.</li>
-            <li><code>-Wall -Wextra</code> — active les avertissements. À utiliser systématiquement.</li>
-            <li><code>-g</code> — conserve les informations de débogage.</li>
-            <li><code>-S</code> — arrête la chaîne à l'assembleur.</li>
-            <li><code>-masm=intel</code> — produit la syntaxe Intel, celle de Godbolt et des désassembleurs. À ajouter à toute génération de <code>.s</code>.</li>
-            <li><code>-static</code> — intègre les bibliothèques au binaire au lieu de les charger au démarrage. Le résultat pèse deux mégaoctets et n'expose plus aucun nom de fonction de la libc : c'est le cas le plus difficile à analyser, repris au chapitre 5.</li>
+            <li><code>-o nom</code> : nomme le fichier de sortie.</li>
+            <li><code>-Wall -Wextra</code> : active les avertissements. À utiliser systématiquement.</li>
+            <li><code>-g</code> : conserve les informations de débogage.</li>
+            <li><code>-S</code> : arrête la chaîne à l'assembleur.</li>
+            <li><code>-masm=intel</code> : produit la syntaxe Intel, celle de Godbolt et des désassembleurs. À ajouter à toute génération de <code>.s</code>.</li>
+            <li><code>-static</code>, intègre les bibliothèques au binaire au lieu de les charger au démarrage. Le résultat pèse deux mégaoctets et n'expose plus aucun nom de fonction de la libc : c'est le cas le plus difficile à analyser, repris au chapitre 5.</li>
           </ul>
         </div>
         <div class="bit hot">
           <span class="label"><code>-O0</code> et <code>-O2</code></span>
           <p><code>-O</code> est l'initiale d'<em>optimize</em>, le chiffre indique l'intensité. Les valeurs vont de <code>-O0</code> à <code>-O3</code>, auxquelles s'ajoute <code>-Os</code> (optimisation de la taille).</p>
-          <p><strong><code>-O0</code> — aucune optimisation.</strong> Le compilateur traduit littéralement, instruction par instruction. Chaque variable locale reçoit son emplacement en mémoire, chaque ligne de C produit un bloc d'assembleur identifiable. Le résultat est long et lent, mais le code source y reste lisible. C'est le mode d'apprentissage.</p>
-          <p><strong><code>-O2</code> — le compilateur réécrit le programme.</strong> Il conserve les variables dans les registres plutôt qu'en mémoire, recopie le corps des petites fonctions à l'endroit de leur appel (<em>inlining</em>), supprime le code sans effet, calcule à la compilation ce qui peut l'être, remplace des divisions par des multiplications et réordonne les instructions. Le comportement est préservé, la correspondance avec le source ne l'est pas.</p>
+          <p><strong><code>-O0</code> : aucune optimisation.</strong> Le compilateur traduit littéralement, instruction par instruction. Chaque variable locale reçoit son emplacement en mémoire, chaque ligne de C produit un bloc d'assembleur identifiable. Le résultat est long et lent, mais le code source y reste lisible. C'est le mode d'apprentissage.</p>
+          <p><strong><code>-O2</code> : le compilateur réécrit le programme.</strong> Il conserve les variables dans les registres plutôt qu'en mémoire, recopie le corps des petites fonctions à l'endroit de leur appel (<em>inlining</em>), supprime le code sans effet, calcule à la compilation ce qui peut l'être, remplace des divisions par des multiplications et réordonne les instructions. Le comportement est préservé, la correspondance avec le source ne l'est pas.</p>
           <p><strong>Les binaires à analyser sont compilés en <code>-O2</code>.</strong> D'où la discipline du programme : apprendre chaque notion en <code>-O0</code>, où elle est visible, puis la revoir en <code>-O2</code>, où elle est transformée.</p>
         </div>
         <div class="bit">
@@ -973,15 +973,15 @@ cc -S -O2 -masm=intel somme.c -o somme_O2.s &amp;&amp; grep -c 'add' somme_O2.s<
         <div class="bit">
           <span class="label">Réglages</span>
           <ul>
-            <li>Compilateur : <strong>x86-64 gcc</strong> sur <a href="https://godbolt.org">godbolt.org</a>, dans la version la plus proche de celle installée — <code>cc --version</code> la donne.</li>
+            <li>Compilateur : <strong>x86-64 gcc</strong> sur <a href="https://godbolt.org">godbolt.org</a>, dans la version la plus proche de celle installée, que donne <code>cc --version</code>.</li>
             <li>Champ d'options : <code>-O0 -Wall</code> pour commencer.</li>
             <li>Dans le menu de filtres du panneau de droite : masquer les <em>directives</em> et les <em>commentaires</em>. Les lignes commençant par un point s'adressent à l'assembleur et ne décrivent aucune action du processeur.</li>
             <li>Vérifier que le surlignage de correspondance est actif : sélectionner une ligne de C colore les instructions qu'elle produit.</li>
           </ul>
         </div>
         <div class="bit hot">
-          <span class="label">Exercice — établir que Godbolt et votre machine concordent</span>
-          <p>Coller une fonction seule, sans <code>main</code> ni <code>printf</code> — une fonction isolée produit un assembleur nettement plus lisible :</p>
+          <span class="label">Exercice : établir que Godbolt et votre machine concordent</span>
+          <p>Coller une fonction seule, sans <code>main</code> ni <code>printf</code>, ce qui produit un assembleur nettement plus lisible :</p>
         </div>
         <pre><code><span class="k">int</span> carre(<span class="k">int</span> x) {
     <span class="k">return</span> x * x;
@@ -1005,9 +1005,9 @@ cc -S -O2 -masm=intel somme.c -o somme_O2.s &amp;&amp; grep -c 'add' somme_O2.s<
         <div class="bit">
           <span class="label">Les registres à connaître dès maintenant</span>
           <ul>
-            <li><code>rax</code> — contient la valeur de retour d'une fonction.</li>
-            <li><code>rdi, rsi, rdx, rcx, r8, r9</code> — les six premiers arguments d'un appel, dans cet ordre.</li>
-            <li><code>rsp</code> — sommet de la pile. <code>rbp</code> — base de la trame courante.</li>
+            <li><code>rax</code> : contient la valeur de retour d'une fonction.</li>
+            <li><code>rdi, rsi, rdx, rcx, r8, r9</code> : les six premiers arguments d'un appel, dans cet ordre.</li>
+            <li><code>rsp</code>, sommet de la pile. <code>rbp</code>, base de la trame courante.</li>
             <li>Un même registre porte plusieurs noms selon la taille lue : <code>rax</code> (64 bits), <code>eax</code> (32), <code>ax</code> (16), <code>al</code> (8). <strong>Le nom employé indique la taille du type C.</strong></li>
           </ul>
         </div>
@@ -1026,7 +1026,7 @@ cc -S -O2 -masm=intel somme.c -o somme_O2.s &amp;&amp; grep -c 'add' somme_O2.s<
           <p><code>push rbp</code> puis <code>mov rbp, rsp</code> ouvrent la fonction, <code>pop rbp</code> puis <code>ret</code> la referment : c'est le <strong>prologue</strong> et l'<strong>épilogue</strong>. Ces motifs reviennent dans chaque fonction ; il faut apprendre à les traverser sans s'y arrêter. Entre les deux, repérer où arrivent <code>a</code> et <code>b</code>, où ils sont stockés, et par où sort le résultat.</p>
         </div>
         <div class="bit hot">
-          <span class="label">Exercice de contrôle — prédire puis <code>diff</code></span>
+          <span class="label">Exercice de contrôle : prédire puis <code>diff</code></span>
           <p>C'est le mécanisme de vérification employé dans tout le reste du programme. Remplacer <code>a + b</code> par <code>a - b</code>, écrire <strong>à l'avance</strong> quelle ligne d'assembleur va changer et comment, puis laisser la machine trancher :</p>
         </div>
         <pre><code>cc -S -O0 -masm=intel add.c -o add.s
@@ -1060,11 +1060,11 @@ diff -u add.s sub.s</code></pre>
           <p><code>char</code>, <code>short</code>, <code>int</code>, <code>long</code>, <code>long long</code> ; le préfixe <code>unsigned</code> ; l'opérateur <code>sizeof</code>.</p>
         </div>
         <div class="bit hot">
-          <span class="label">Série — librev, affichage sans printf</span>
+          <span class="label">Série : librev, affichage sans printf</span>
         </div>
         <div class="serie">
           <div class="serie-head">
-            <span>Chapitre 1 — série A</span>
+            <span>Chapitre 1 : série A</span>
             <span class="allowed">autorisé : write</span>
           </div>
           <ol class="serie-list">
@@ -1083,7 +1083,7 @@ diff -u add.s sub.s</code></pre>
 diff sortie_rev.txt sortie_libc.txt &amp;&amp; echo "identique"</code></pre>
         <p class="note">Cas limites à couvrir explicitement : <code>0</code>, <code>-1</code>, <code>INT_MAX</code>, <code>INT_MIN</code>. Le dernier fait échouer la plupart des premières versions de <code>rev_putnbr</code>, et l'échec apparaît dans le <code>diff</code> sans avoir à le chercher.</p>
         <div class="bit">
-          <span class="label">Observer — le premier lien avec le désassemblage</span>
+          <span class="label">Observer : le premier lien avec le désassemblage</span>
           <p>Compiler <code>rev_putchar</code> seule et regarder l'assembleur : la fonction se réduit à un <code>call write</code>. C'est la forme la plus dépouillée qu'un appel système puisse prendre, et c'est ce que l'on retrouve dans un binaire statique dépouillé, où <code>printf</code> n'apparaît pas comme un nom mais comme plusieurs milliers d'instructions.</p>
           <p>Sur les types, examiner ensuite une fonction par type entier qui reçoit une valeur et la renvoie augmentée de 1. Le registre employé dépend du type : <code>al</code> pour un <code>char</code>, <code>eax</code> pour un <code>int</code>, <code>rax</code> pour un <code>long</code>. Repérer <code>movzx</code> et <code>movsx</code>, qui apparaissent lorsqu'un type court est élargi : <strong>l'un conserve le signe, l'autre non</strong>, ce qui indique en analyse si la variable d'origine était signée.</p>
         </div>
@@ -1103,7 +1103,7 @@ diff sortie_rev.txt sortie_libc.txt &amp;&amp; echo "identique"</code></pre>
           <p>Provoquer le débordement d'un <code>int</code>, puis d'un <code>unsigned int</code>, en écrivant la prédiction avant d'exécuter. Écrire ensuite un programme qui affiche le résultat de <code>-1 &lt; 1u</code> et celui de <code>-1 &lt; 1</code> : l'un des deux ne donne pas ce qu'on attend.</p>
         </div>
         <div class="bit">
-          <span class="label">Vérification — le compilateur nomme la règle</span>
+          <span class="label">Vérification : le compilateur nomme la règle</span>
         </div>
         <pre><code>cc -Wall -Wextra -Wsign-compare cmp.c -o cmp
 <span class="c"># comparison of integer expressions of different signedness</span>
@@ -1111,7 +1111,7 @@ diff sortie_rev.txt sortie_libc.txt &amp;&amp; echo "identique"</code></pre>
         <p class="note">Pour obtenir la valeur en jeu, ajouter au programme l'affichage de <code>(unsigned)-1</code> avec <code>%u</code>. Le nombre obtenu explique le résultat de la comparaison, sans qu'il reste rien à supposer.</p>
         <div class="bit">
           <span class="label">Observer</span>
-          <p>Une comparaison signée produit <code>jl</code> / <code>jg</code>, une comparaison non signée produit <code>jb</code> / <code>ja</code>. <strong>Le saut choisi révèle la signature du type</strong> — un des indices les plus utiles pour reconstruire des types à partir d'un binaire dépouillé.</p>
+          <p>Une comparaison signée produit <code>jl</code> / <code>jg</code>, une comparaison non signée produit <code>jb</code> / <code>ja</code>. <strong>Le saut choisi révèle la signature du type</strong> : un des indices les plus utiles pour reconstruire des types à partir d'un binaire dépouillé.</p>
         </div>
       </div>
     </article>
@@ -1135,7 +1135,7 @@ diff sortie_rev.txt sortie_libc.txt &amp;&amp; echo "identique"</code></pre>
           <p>La division par 8 devient un décalage de bits. La division par 7 devient une multiplication par une grande constante suivie d'un décalage : aucune instruction de division n'apparaît, son coût étant nettement supérieur. La technique s'appelle la multiplication par l'inverse, ou <em>magic number division</em>.</p>
         </div>
         <div class="bit hot">
-          <span class="label">Exercice — reproduire le calcul du compilateur</span>
+          <span class="label">Exercice : reproduire le calcul du compilateur</span>
           <p>Relever la constante et le décalage employés par gcc pour <code>x / 7</code>, puis écrire la fonction qui refait l'opération à la main, avec un <code>long long</code> intermédiaire. La comparer à la division réelle sur toute la plage des entiers :</p>
         </div>
         <pre><code><span class="k">int</span> rev_div7(<span class="k">int</span> x);   <span class="c">/* à écrire, sans opérateur / */</span>
@@ -1146,7 +1146,7 @@ diff sortie_rev.txt sortie_libc.txt &amp;&amp; echo "identique"</code></pre>
             <span class="k">return</span> printf(<span class="s">"écart en %ld\n"</span>, i), 1;
     <span class="k">return</span> puts(<span class="s">"identique sur les 4 294 967 296 cas"</span>), 0;
 }</code></pre>
-        <p class="note">Compilé en <code>-O2</code>, le test s'exécute en quelques secondes. C'est une vérification exhaustive, pas un échantillon : soit la reproduction est exacte, soit le programme donne la première valeur qui diverge. <strong>C'est le modèle de test à reprendre dans tout le programme</strong> — chaque fois que le domaine d'entrée tient dans une boucle, l'énumérer plutôt que raisonner.</p>
+        <p class="note">Compilé en <code>-O2</code>, le test s'exécute en quelques secondes. C'est une vérification exhaustive, pas un échantillon : soit la reproduction est exacte, soit le programme donne la première valeur qui diverge. <strong>C'est le modèle de test à reprendre dans tout le programme</strong> : chaque fois que le domaine d'entrée tient dans une boucle, l'énumérer plutôt que raisonner.</p>
       </div>
     </article>
 
@@ -1159,11 +1159,11 @@ diff sortie_rev.txt sortie_libc.txt &amp;&amp; echo "identique"</code></pre>
           <p><code>if</code> / <code>else if</code> / <code>else</code>, les comparaisons, <code>&amp;&amp;</code> <code>||</code> <code>!</code>, l'opérateur ternaire, <code>switch</code>. Distinction entre <code>=</code> et <code>==</code>.</p>
         </div>
         <div class="bit hot">
-          <span class="label">Série — librev, classification de caractères</span>
+          <span class="label">Série : librev, classification de caractères</span>
         </div>
         <div class="serie">
           <div class="serie-head">
-            <span>Chapitre 1 — série B</span>
+            <span>Chapitre 1 : série B</span>
             <span class="allowed">autorisé : aucune fonction externe</span>
           </div>
           <ol class="serie-list">
@@ -1182,7 +1182,7 @@ diff sortie_rev.txt sortie_libc.txt &amp;&amp; echo "identique"</code></pre>
         <span class="k">return</span> printf(<span class="s">"écart sur %d\n"</span>, c), 1;</code></pre>
         <p class="note">Le double <code>!</code> normalise les deux retours : la libc n'est pas tenue de renvoyer exactement 1, seulement une valeur non nulle. C'est le genre de détail que le test révèle et qu'une lecture de documentation laisse passer.</p>
         <div class="bit hot">
-          <span class="label">Exercice — le programme répond à la place du raisonnement</span>
+          <span class="label">Exercice : le programme répond à la place du raisonnement</span>
           <p>Écrire deux fonctions <code>a()</code> et <code>b()</code> qui affichent leur nom avant de renvoyer une valeur. Les combiner dans <code>if (a() &amp;&amp; b())</code>, puis exécuter les quatre combinaisons de valeurs de retour. La sortie indique exactement dans quels cas <code>b</code> est appelée. Recommencer avec <code>||</code>.</p>
           <p>Le comportement s'appelle l'évaluation en court-circuit. Sa trace en assembleur est un saut placé <em>avant</em> le <code>call</code> de la seconde fonction : le repérer sur Godbolt confirme par un second chemin ce que la sortie a montré.</p>
         </div>
@@ -1210,19 +1210,19 @@ diff sortie_rev.txt sortie_libc.txt &amp;&amp; echo "identique"</code></pre>
           <p>Les trois formes produisent un code quasiment identique : en assembleur, une boucle est un label suivi d'un saut conditionnel vers l'arrière. La distinction <code>for</code> / <code>while</code> n'existe pas à ce niveau et n'est donc jamais récupérable en analyse.</p>
         </div>
         <div class="bit hot">
-          <span class="label">Exercice — établir la condition, par élimination</span>
+          <span class="label">Exercice : établir la condition, par élimination</span>
           <p>Avec N fixé à 100 et <code>-O2</code>, la boucle disparaît : le compilateur a calculé 5050 à la compilation. Pour déterminer ce qui l'autorise, faire varier <strong>une seule chose à la fois</strong> et compter les sauts qui subsistent :</p>
         </div>
-        <pre><code><span class="c"># 1 : N constante — 2 : N lue dans argv</span>
-<span class="c"># 3 : N déclarée volatile — 4 : appel de fonction dans le corps</span>
+        <pre><code><span class="c"># variante 1 : N constante | variante 2 : N lue dans argv</span>
+<span class="c"># variante 3 : N volatile | variante 4 : appel de fonction dans le corps</span>
 <span class="k">for</span> v <span class="k">in</span> 1 2 3 4; <span class="k">do</span>
   cc -S -O2 -masm=intel boucle$v.c -o b$v.s
   echo "$v : $(grep -cE '^\s+j' b$v.s) sauts"
 <span class="k">done</span></code></pre>
-        <p class="note">Chaque variante répond par oui ou par non, et la comparaison des quatre isole le facteur responsable. La démarche — modifier un paramètre, mesurer, conclure — est celle de tout le chapitre 5.</p>
+        <p class="note">Chaque variante répond par oui ou par non, et la comparaison des quatre isole le facteur responsable. La démarche, modifier un paramètre, mesurer, conclure, est celle de tout le chapitre 5.</p>
         <div class="bit">
           <span class="label">Approfondissement</span>
-          <p>Trouver une boucle que <code>-O2</code> <em>déroule</em> — dont le corps est recopié plusieurs fois pour réduire le nombre de sauts — sans la supprimer. Le motif est reconnaissable : le même bloc d'instructions se répète avec des décalages différents.</p>
+          <p>Trouver une boucle que <code>-O2</code> <em>déroule</em>, dont le corps est recopié plusieurs fois pour réduire le nombre de sauts, sans la supprimer. Le motif est reconnaissable : le même bloc d'instructions se répète avec des décalages différents.</p>
         </div>
       </div>
     </article>
@@ -1242,7 +1242,7 @@ diff sortie_rev.txt sortie_libc.txt &amp;&amp; echo "identique"</code></pre>
         <div class="bit">
           <span class="label">La convention System V AMD64</span>
           <p>Sur Linux x86-64 : les six premiers arguments dans <code>rdi, rsi, rdx, rcx, r8, r9</code>, les suivants sur la pile, la valeur de retour dans <code>rax</code>. C'est la règle qui gouverne toute lecture d'assembleur dans ce programme.</p>
-          <p class="note">Windows utilise une convention différente — quatre registres seulement, <code>rcx, rdx, r8, r9</code>. À savoir pour le jour où un binaire PE se présentera, sans l'étudier maintenant.</p>
+          <p class="note">Windows utilise une convention différente : quatre registres seulement, <code>rcx, rdx, r8, r9</code>. À savoir pour le jour où un binaire PE se présentera, sans l'étudier maintenant.</p>
         </div>
         <div class="bit">
           <span class="label">Réussi si</span>
@@ -1260,7 +1260,7 @@ diff sortie_rev.txt sortie_libc.txt &amp;&amp; echo "identique"</code></pre>
           <p>Les formats de <code>printf</code>, la lecture avec <code>fgets</code>, la conversion avec <code>strtol</code>, les arguments de ligne de commande via <code>argc</code> et <code>argv</code>.</p>
         </div>
         <div class="bit hot">
-          <span class="label">Exercice — constater le défaut de <code>scanf("%s")</code></span>
+          <span class="label">Exercice : constater le défaut de <code>scanf("%s")</code></span>
           <p>Écrire un programme qui lit une saisie avec <code>scanf("%s", buf)</code> dans un <code>char buf[8]</code>, puis l'affiche. Lui envoyer 200 caractères :</p>
         </div>
         <pre><code>python3 -c 'print("A"*200)' | ./saisie
@@ -1270,7 +1270,7 @@ cc -g -fsanitize=address saisie.c -o saisie_asan
 python3 -c 'print("A"*200)' | ./saisie_asan</code></pre>
         <p class="note">Le second binaire nomme le tampon dépassé et le nombre d'octets en cause. Réécrire ensuite la lecture avec <code>fgets</code> et vérifier que la même entrée ne produit plus rien d'anormal. C'est le point de départ de l'exploitation logicielle, constaté plutôt qu'admis.</p>
         <div class="bit hot">
-          <span class="label">Projet — le crackme de référence</span>
+          <span class="label">Projet : le crackme de référence</span>
           <p>Écrire <code>crackme_v1.c</code> : il lit son argument de ligne de commande et affiche « accès autorisé » si l'argument vaut <code>hunter2</code>. Ce programme est repris et durci à chaque chapitre suivant ; il sert de cible aux chapitres 4 et 5.</p>
         </div>
         <pre><code>cc -Wall -Wextra crackme_v1.c -o crackme_v1
@@ -1286,7 +1286,7 @@ strings ./crackme_v1 | grep -i hunter</code></pre>
       <div class="mnum">Chapitre 2</div>
       <div>
         <h2>La mémoire</h2>
-        <p class="module-note">Le C présente un intérêt pour l'analyse de binaires parce qu'il donne un accès direct à la mémoire. Ce chapitre contient la série la plus longue de <em>librev</em> — les fonctions de chaînes, qui sont aussi celles que l'on cherche en premier dans un crackme.</p>
+        <p class="module-note">Le C présente un intérêt pour l'analyse de binaires parce qu'il donne un accès direct à la mémoire. Ce chapitre contient la série la plus longue de <em>librev</em> : les fonctions de chaînes, qui sont aussi celles que l'on cherche en premier dans un crackme.</p>
       </div>
     </div>
 
@@ -1321,7 +1321,7 @@ strings ./crackme_v1 | grep -i hunter</code></pre>
           <p>Un pointeur est une variable contenant une adresse. <code>&amp;x</code> donne l'adresse, <code>*p</code> le contenu, <code>int *p</code> déclare. <code>NULL</code>. Le format <code>%p</code>.</p>
         </div>
         <div class="bit hot">
-          <span class="label">Exercice — confirmer l'ASLR en la désactivant</span>
+          <span class="label">Exercice : confirmer l'ASLR en la désactivant</span>
           <p>Afficher l'adresse d'une variable locale et relancer cinq fois : l'adresse change. Le mécanisme s'appelle l'ASLR. Pour le confirmer plutôt que l'admettre, le désactiver et constater que l'adresse redevient stable :</p>
         </div>
         <pre><code>./adresse; ./adresse; ./adresse
@@ -1330,7 +1330,7 @@ cat /proc/sys/kernel/randomize_va_space   <span class="c"># 2 = actif</span>
 
 setarch $(uname -m) -R ./adresse
 setarch $(uname -m) -R ./adresse          <span class="c"># même adresse</span></code></pre>
-        <p class="note"><code>-R</code> désactive l'ASLR pour le processus lancé, sans toucher au réglage global du système. gdb applique la même désactivation par défaut, ce qui explique que les adresses vues au débogueur ne soient pas celles d'une exécution normale — piège classique au chapitre 5.</p>
+        <p class="note"><code>-R</code> désactive l'ASLR pour le processus lancé, sans toucher au réglage global du système. gdb applique la même désactivation par défaut, ce qui explique que les adresses vues au débogueur ne soient pas celles d'une exécution normale : piège classique au chapitre 5.</p>
         <div class="bit hot">
           <span class="label">Exercice</span>
           <p>Écrire <code>void rev_swap(int *a, int *b)</code>. Tenter d'abord une version prenant les entiers par valeur, la tester, constater qu'elle ne modifie rien, puis formuler la raison. La version fautive doit être écrite et exécutée, pas seulement imaginée.</p>
@@ -1351,7 +1351,7 @@ setarch $(uname -m) -R ./adresse          <span class="c"># même adresse</span>
           <p><code>p + 1</code> avance de <code>sizeof(*p)</code> octets et non d'un octet. L'équivalence <code>tab[i]</code> ≡ <code>*(tab + i)</code>.</p>
         </div>
         <div class="bit hot">
-          <span class="label">Exercice — démontrer l'équivalence plutôt que l'admettre</span>
+          <span class="label">Exercice : démontrer l'équivalence plutôt que l'admettre</span>
           <p>Écrire un programme qui affiche sur la même ligne <code>tab[2]</code>, <code>*(tab + 2)</code> et <code>2[tab]</code>. Les trois compilent et donnent la même valeur. Afficher également <code>&amp;tab[2] - tab</code>, qui vaut 2 et non 8, puis <code>(char *)&amp;tab[2] - (char *)tab</code>, qui vaut 8 : la différence entre les deux est toute l'arithmétique de pointeurs.</p>
         </div>
         <div class="bit hot">
@@ -1368,17 +1368,17 @@ setarch $(uname -m) -R ./adresse          <span class="c"># même adresse</span>
     <article class="lesson" data-id="2.4">
       <div class="lnum">2.4</div>
       <div class="lesson-body">
-        <div class="lesson-head"><h3>Chaînes de caractères — le cœur de librev</h3></div>
+        <div class="lesson-head"><h3>Chaînes de caractères : le cœur de librev</h3></div>
         <div class="bit">
           <span class="label">Notions</span>
           <p>Une chaîne C est un tableau de <code>char</code> terminé par un octet nul. C'est cette convention, et rien d'autre, qui définit une chaîne.</p>
         </div>
         <div class="bit hot">
-          <span class="label">Série — librev, chaînes et mémoire</span>
+          <span class="label">Série : librev, chaînes et mémoire</span>
         </div>
         <div class="serie">
           <div class="serie-head">
-            <span>Chapitre 2 — série C</span>
+            <span>Chapitre 2 : série C</span>
             <span class="allowed">autorisé : write, malloc, free</span>
           </div>
           <ol class="serie-list">
@@ -1400,7 +1400,7 @@ setarch $(uname -m) -R ./adresse          <span class="c"># même adresse</span>
         <pre><code>cc -Wall -Wextra -g -fsanitize=address \
    rev_strlen.c test_strlen.c -o test_strlen &amp;&amp; ./test_strlen</code></pre>
         <div class="bit hot">
-          <span class="label">Contrainte spécifique au reverse — la version « décompilateur »</span>
+          <span class="label">Contrainte spécifique au reverse : la version « décompilateur »</span>
           <p>Pour <code>rev_strlen</code>, <code>rev_strcmp</code> et <code>rev_memcpy</code>, écrire une <strong>seconde version</strong> dans le style d'une sortie de décompilateur : un seul <code>return</code>, aucune déclaration en cours de bloc, variables temporaires explicites, <code>goto</code> autorisé. Vérifier ensuite que les deux versions produisent le même assembleur en <code>-O2</code> :</p>
         </div>
         <pre><code>cc -S -O2 -masm=intel rev_strlen.c   -o a.s
@@ -1424,7 +1424,7 @@ diff a.s b.s &amp;&amp; echo "même code machine"</code></pre>
           <p>L'emplacement des variables locales. La trame d'appel, <code>rbp</code> et <code>rsp</code>. Ce que fait <code>call</code> : empiler l'adresse de retour avant de sauter. Ce que fait <code>ret</code> : la dépiler et y revenir.</p>
         </div>
         <div class="bit hot">
-          <span class="label">Exercice — mesurer la pile plutôt que se la représenter</span>
+          <span class="label">Exercice : mesurer la pile plutôt que se la représenter</span>
           <p>Écrire une factorielle récursive qui affiche, à chaque niveau, l'adresse d'une de ses variables locales. La différence entre deux adresses consécutives donne <strong>la taille exacte d'une trame d'appel</strong>, en octets.</p>
           <p>Comparer ensuite ce nombre à la valeur du <code>sub rsp, N</code> relevé dans l'assembleur de la même fonction. Les deux doivent concorder ; s'ils ne concordent pas, l'écart correspond aux registres sauvegardés et à l'adresse de retour, ce qui est une leçon en soi.</p>
         </div>
@@ -1486,7 +1486,7 @@ valgrind --leak-check=full ./tas_plain</code></pre>
           <p>Déclarer une <code>struct</code>, y accéder par <code>.</code> et par <code>-&gt;</code>, la passer par valeur ou par pointeur. L'alignement et le remplissage.</p>
         </div>
         <div class="bit hot">
-          <span class="label">Exercice — chiffrer le remplissage au lieu de le déduire</span>
+          <span class="label">Exercice : chiffrer le remplissage au lieu de le déduire</span>
           <p>Pour <code>struct { char a; int b; char c; }</code>, afficher <code>sizeof</code>, puis la position de chaque champ avec la macro <code>offsetof</code> de <code>stddef.h</code>. Les trous apparaissent alors sous forme de nombres, sans interprétation à faire.</p>
         </div>
         <pre><code><span class="c">#include</span> <span class="s">&lt;stddef.h&gt;</span>
@@ -1498,7 +1498,7 @@ printf(<span class="s">"taille %zu | a=%zu b=%zu c=%zu\n"</span>,
           <p>Réordonner les champs et réafficher jusqu'à obtenir la taille minimale. Ajouter ensuite <code>__attribute__((packed))</code> et constater la nouvelle taille. Le coût de cette option se mesure sur Godbolt : comparer l'assembleur d'un accès à <code>b</code> avec et sans <code>packed</code>, et compter les instructions produites dans chaque cas.</p>
         </div>
         <div class="bit hot">
-          <span class="label">Exercice de reverse — reconstruire une structure à partir des offsets</span>
+          <span class="label">Exercice de reverse : reconstruire une structure à partir des offsets</span>
           <p>Écrire une fonction qui reçoit un <code>void *</code>, le convertit vers une structure de six champs de tailles variées et en lit trois. Regarder l'assembleur produit et <strong>reconstituer la déclaration de la structure à partir des seuls offsets et tailles d'accès observés</strong>, sans consulter le source. Comparer ensuite à l'original.</p>
           <p>C'est la démarche exacte du chapitre 5 dans Ghidra, exécutée ici sur un cas dont la réponse est connue et donc vérifiable.</p>
         </div>
@@ -1534,7 +1534,7 @@ printf(<span class="s">"taille %zu | a=%zu b=%zu c=%zu\n"</span>,
         <div class="lesson-head"><h3>Pointeurs de fonction</h3></div>
         <div class="bit">
           <span class="label">Notions</span>
-          <p>La syntaxe, le tableau de pointeurs de fonction, la fonction de rappel passée en argument — <code>qsort</code> en est l'exemple usuel.</p>
+          <p>La syntaxe, le tableau de pointeurs de fonction, la fonction de rappel passée en argument : <code>qsort</code> en est l'exemple usuel.</p>
         </div>
         <div class="bit hot">
           <span class="label">Exercice</span>
@@ -1556,7 +1556,7 @@ printf(<span class="s">"taille %zu | a=%zu b=%zu c=%zu\n"</span>,
           <p>La répartition entre <code>.h</code> et <code>.c</code>, les gardes d'inclusion, <code>extern</code>, <code>static</code>, la création d'une archive statique avec <code>ar</code>, et un <code>Makefile</code>.</p>
         </div>
         <div class="bit hot">
-          <span class="label">Exercice — la bibliothèque, comme à 42</span>
+          <span class="label">Exercice : la bibliothèque, comme à 42</span>
           <p>Rassembler toutes les fonctions <code>rev_</code> écrites jusqu'ici sous <code>librev.a</code>, avec son en-tête <code>librev.h</code> et un <code>Makefile</code> comportant les cibles <code>all</code>, <code>clean</code>, <code>fclean</code> et <code>re</code>.</p>
         </div>
         <pre><code>cc -Wall -Wextra -c rev_*.c
@@ -1596,22 +1596,22 @@ diff sym_avant.txt sym_apres.txt</code></pre>
           <p><code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code>, et leur distinction avec <code>&amp;&amp;</code> et <code>||</code>.</p>
         </div>
         <div class="bit hot">
-          <span class="label">Série — librev, représentation binaire</span>
+          <span class="label">Série : librev, représentation binaire</span>
         </div>
         <div class="serie">
           <div class="serie-head">
-            <span>Chapitre 4 — série D</span>
+            <span>Chapitre 4 : série D</span>
             <span class="allowed">autorisé : write, malloc, free, librev</span>
           </div>
           <ol class="serie-list">
             <li><code>void rev_putbits(unsigned int n);</code><span class="spec">Affiche les 32 bits, sans format <code>printf</code> spécialisé, avec décalages et masque uniquement.</span></li>
             <li><code>unsigned int rev_swap_bytes(unsigned int n);</code><span class="spec">Inverse l'ordre des quatre octets. Vérifiable exhaustivement par double application : <code>f(f(x)) == x</code>.</span></li>
             <li><code>int rev_popcount(unsigned int n);</code><span class="spec">Compte les bits à 1. Comparer au résultat de <code>__builtin_popcount</code> sur les 4 milliards de valeurs.</span></li>
-            <li><code>void rev_hexdump(const void *p, size_t n);</code><span class="spec">Vidage sur trois colonnes — décalage, seize octets en hexadécimal, seize caractères imprimables. Comparer sa sortie à celle de <code>xxd</code> par <code>diff</code>.</span></li>
+            <li><code>void rev_hexdump(const void *p, size_t n);</code><span class="spec">Vidage sur trois colonnes : décalage, seize octets en hexadécimal, seize caractères imprimables. Comparer sa sortie à celle de <code>xxd</code> par <code>diff</code>.</span></li>
           </ol>
         </div>
         <div class="bit hot">
-          <span class="label">Exercice — établir la différence entre <code>shr</code> et <code>sar</code></span>
+          <span class="label">Exercice : établir la différence entre <code>shr</code> et <code>sar</code></span>
           <p>Écrire un programme qui affiche <code>-8 &gt;&gt; 1</code> sur un <code>int</code>, puis le décalage du même motif binaire dans un <code>unsigned int</code>. Les deux valeurs diffèrent. Placer les deux fonctions sur Godbolt : l'une produit <code>sar</code>, l'autre <code>shr</code>. La sortie du programme et l'assembleur donnent la même réponse par deux chemins indépendants.</p>
         </div>
       </div>
@@ -1626,8 +1626,8 @@ diff sym_avant.txt sym_apres.txt</code></pre>
           <p>Tester un bit, le positionner, l'effacer, l'inverser. Extraire un champ de n bits. Les champs de bits d'une <code>struct</code>.</p>
         </div>
         <div class="bit hot">
-          <span class="label">Exercice — encodeur et décodeur, vérifiés par aller-retour</span>
-          <p>Encoder une date — jour, mois, année — dans un seul entier 32 bits, en répartissant les bits entre les trois champs. Écrire l'encodeur et le décodeur, puis les tester sur <strong>toutes les dates du domaine choisi</strong> par une triple boucle imbriquée : encoder puis décoder doit redonner les trois valeurs de départ.</p>
+          <span class="label">Exercice : encodeur et décodeur, vérifiés par aller-retour</span>
+          <p>Encoder une date, jour, mois, année, dans un seul entier 32 bits, en répartissant les bits entre les trois champs. Écrire l'encodeur et le décodeur, puis les tester sur <strong>toutes les dates du domaine choisi</strong> par une triple boucle imbriquée : encoder puis décoder doit redonner les trois valeurs de départ.</p>
         </div>
         <pre><code><span class="k">for</span> (<span class="k">int</span> a = 1900; a &lt;= 2100; a++)
   <span class="k">for</span> (<span class="k">int</span> m = 1; m &lt;= 12; m++)
@@ -1653,13 +1653,13 @@ diff sym_avant.txt sym_apres.txt</code></pre>
           <p><code>(x ^ k) ^ k == x</code> : chiffrer et déchiffrer sont la même opération. À vérifier par une boucle exhaustive sur les 256 valeurs de <code>k</code> et les 256 valeurs de <code>x</code>, ce qui prend quatre lignes.</p>
         </div>
         <div class="bit hot">
-          <span class="label">Exercice — côté protection</span>
+          <span class="label">Exercice : côté protection</span>
           <p>Produire <code>crackme_v2.c</code> à partir de la version du chapitre 1 : le mot de passe n'est plus stocké en clair mais XORé avec une clé d'un octet, et déchiffré en mémoire au moment de la comparaison.</p>
         </div>
         <pre><code>cc -Wall -Wextra crackme_v2.c -o crackme_v2
 strings ./crackme_v2 | grep -i hunter   <span class="c"># plus aucun résultat</span></code></pre>
         <div class="bit hot">
-          <span class="label">Exercice — côté analyse</span>
+          <span class="label">Exercice : côté analyse</span>
           <p>Écrire <code>xorfind.c</code> : le programme lit un fichier binaire, essaie les 256 clés sur chaque position et affiche les séquences qui deviennent lisibles. L'appliquer à <code>crackme_v2</code> et retrouver le mot de passe.</p>
           <p>La vérification est immédiate : le mot de passe retrouvé est soumis au crackme, qui répond. Aucune place n'est laissée à l'interprétation.</p>
         </div>
@@ -1679,7 +1679,7 @@ strings ./crackme_v2 | grep -i hunter   <span class="c"># plus aucun résultat</
           <p>x86-64 stocke les entiers en petit-boutiste : octet de poids faible en premier. Les protocoles réseau utilisent le gros-boutiste, d'où <code>htons</code> et <code>htonl</code>.</p>
         </div>
         <div class="bit hot">
-          <span class="label">Exercice — prédire puis vérifier avec son propre outil</span>
+          <span class="label">Exercice : prédire puis vérifier avec son propre outil</span>
           <p>Prendre la valeur <code>0x41424344</code>. Écrire la prédiction des quatre octets tels qu'ils apparaîtront en mémoire, ainsi que le résultat de leur lecture comme quatre caractères. Vérifier avec <code>rev_hexdump</code>, écrite au 4.1, puis contre-vérifier avec <code>xxd</code> :</p>
         </div>
         <pre><code>./boutisme                 <span class="c"># sortie de rev_hexdump</span>
@@ -1733,7 +1733,7 @@ strings ./crackme_v2 | grep -i hunter   <span class="c"># plus aucun résultat</
           </table>
         </div>
         <div class="bit hot">
-          <span class="label">Exercice — retrouver ce que l'on sait être présent</span>
+          <span class="label">Exercice : retrouver ce que l'on sait être présent</span>
           <p>Appliquer les neuf outils à <code>crackme_v1</code> et à un binaire utilisant <em>librev</em>. Pour chacun, <strong>retrouver dans la sortie un élément dont vous connaissez déjà l'existence</strong> : une chaîne précise, le nom d'une fonction <code>rev_</code>, l'appel à <code>write</code>. La vérification est immédiate puisque la réponse attendue est connue.</p>
         </div>
         <div class="bit">
@@ -1754,7 +1754,7 @@ strace -e trace=write ./crackme_v1 essai</code></pre>
           <p><code>strip</code> supprime la table des symboles. Disparaissent les noms définis dans le programme ; subsistent les fonctions de bibliothèque résolues au chargement, visibles dans la table de liaison.</p>
         </div>
         <div class="bit hot">
-          <span class="label">Exercice — les quatre versions</span>
+          <span class="label">Exercice : les quatre versions</span>
         </div>
         <pre><code>cc -O0 p.c -o p_O0
 cc -O0 p.c -o p_O0s &amp;&amp; strip p_O0s
@@ -1782,20 +1782,20 @@ objdump -d -j .plt p_st              <span class="c"># vide ou absente</span></c
         <div class="lesson-head"><h3><code>-O0</code> et <code>-O2</code>, méthodiquement</h3></div>
         <div class="bit">
           <span class="label">Objectif</span>
-          <p>Reconnaître les transformations appliquées par l'optimisation à un code déjà connu — en l'occurrence, <em>librev</em>.</p>
+          <p>Reconnaître les transformations appliquées par l'optimisation à un code déjà connu : en l'occurrence, <em>librev</em>.</p>
         </div>
         <pre><code>cc -S -O0 -masm=intel rev_strlen.c -o s_O0.s
 cc -S -O2 -masm=intel rev_strlen.c -o s_O2.s
 diff -u s_O0.s s_O2.s | less</code></pre>
         <div class="bit hot">
-          <span class="label">Exercice — inventaire des transformations</span>
+          <span class="label">Exercice : inventaire des transformations</span>
           <p>Reprendre cinq fonctions de <em>librev</em>, produire les deux assembleurs de chacune, et pour chaque écart du <code>diff</code>, nommer la transformation responsable :</p>
           <ul>
-            <li>fonction absente, recopiée chez son appelant — <em>inlining</em> ;</li>
-            <li>variables locales jamais écrites en mémoire — allocation de registres ;</li>
-            <li>corps de boucle répété — déroulage ;</li>
+            <li>fonction absente, recopiée chez son appelant : <em>inlining</em> ;</li>
+            <li>variables locales jamais écrites en mémoire : allocation de registres ;</li>
+            <li>corps de boucle répété : déroulage ;</li>
             <li>saut conditionnel remplacé par <code>cmov</code> ;</li>
-            <li><code>call</code> final remplacé par <code>jmp</code> — appel terminal ;</li>
+            <li><code>call</code> final remplacé par <code>jmp</code> : appel terminal ;</li>
             <li>calcul absent parce qu'effectué à la compilation ;</li>
             <li>instructions réordonnées par rapport au source.</li>
           </ul>
@@ -1806,7 +1806,7 @@ diff -u s_O0.s s_O2.s | less</code></pre>
         </div>
         <pre><code>cc -S -O2 -masm=intel prog.c -o prog.s
 grep -c '^rev_petite:' prog.s   <span class="c"># 0 si la fonction a été absorbée</span></code></pre>
-        <p class="note">La modifier ensuite d'un caractère pour qu'elle subsiste — en prendre l'adresse, ajouter <code>__attribute__((noinline))</code> — et recompter. Chaque essai donne 0 ou 1, sans place pour l'interprétation.</p>
+        <p class="note">La modifier ensuite d'un caractère pour qu'elle subsiste, en prendre l'adresse, ajouter <code>__attribute__((noinline))</code>, et recompter. Chaque essai donne 0 ou 1, sans place pour l'interprétation.</p>
       </div>
     </article>
 
@@ -1839,7 +1839,7 @@ git clone https://github.com/pwndbg/pwndbg &amp;&amp; cd pwndbg &amp;&amp; ./set
 (gdb) continue</code></pre>
         <div class="bit hot">
           <span class="label">Exercice</span>
-          <p>Sur <code>crackme_v2</code> : poser un point d'arrêt juste après l'appel de comparaison et modifier la valeur de retour en cours d'exécution pour que le programme accepte une saisie fausse — sans modifier le fichier ni connaître le mot de passe.</p>
+          <p>Sur <code>crackme_v2</code> : poser un point d'arrêt juste après l'appel de comparaison et modifier la valeur de retour en cours d'exécution pour que le programme accepte une saisie fausse : sans modifier le fichier ni connaître le mot de passe.</p>
         </div>
         <pre><code>(gdb) break *(main+NN)   <span class="c"># adresse relevée au désassemblage</span>
 (gdb) run nimportequoi
@@ -1874,7 +1874,7 @@ unzip ghidra_*.zip &amp;&amp; cd ghidra_*
           <p>Apprendre également, dans cet ordre : modifier le type d'une variable, définir une structure à partir des offsets relevés, suivre les références croisées vers une fonction ou une chaîne.</p>
         </div>
         <div class="bit hot">
-          <span class="label">Exercice — la soutenance de librev</span>
+          <span class="label">Exercice : la soutenance de librev</span>
           <p>C'est l'adaptation de la soutenance de 42 à un travail solitaire, et l'exercice le plus utile du chapitre. Compiler <code>librev.a</code> avec un <code>main</code> qui appelle dix de ses fonctions, en <code>-O2</code>, puis <code>strip</code>. Ouvrir le binaire dans Ghidra <strong>sans le source à l'écran</strong>, et retrouver chacune des dix fonctions.</p>
           <p>La vérification est intégrale : vous avez écrit chacune de ces fonctions, et le fichier source dit si l'identification est juste. Un nom mal attribué se constate, il ne se discute pas.</p>
         </div>
@@ -1888,20 +1888,20 @@ unzip ghidra_*.zip &amp;&amp; cd ghidra_*
     <article class="lesson" data-id="5.6">
       <div class="lnum">5.6</div>
       <div class="lesson-body">
-        <div class="lesson-head"><h3>Le rush — crackme_v3 et son générateur de clés</h3></div>
+        <div class="lesson-head"><h3>Le rush : crackme_v3 et son générateur de clés</h3></div>
         <div class="bit">
           <span class="label">Format</span>
           <p>Sur le modèle des <em>rushes</em> de 42 et d'Epitech : un projet ramassé, avec une échéance et un livrable unique. Ici, deux week-ends séparés d'une semaine.</p>
         </div>
         <div class="bit hot">
-          <span class="label">Premier temps — écrire</span>
-          <p><code>crackme_v3.c</code> ne compare plus le mot de passe : il le transforme et compare le résultat à une constante. La transformation enchaîne trois étapes déjà écrites dans <em>librev</em> — XOR avec une clé, décalage de chaque caractère selon sa position, somme de contrôle finale.</p>
+          <span class="label">Premier temps : écrire</span>
+          <p><code>crackme_v3.c</code> ne compare plus le mot de passe : il le transforme et compare le résultat à une constante. La transformation enchaîne trois étapes déjà écrites dans <em>librev</em> : XOR avec une clé, décalage de chaque caractère selon sa position, somme de contrôle finale.</p>
         </div>
         <pre><code>cc -O2 -static crackme_v3.c -o crackme_v3
 strip crackme_v3
 file crackme_v3   <span class="c"># doit annoncer statically linked, stripped</span></code></pre>
         <div class="bit hot">
-          <span class="label">Second temps — analyser</span>
+          <span class="label">Second temps : analyser</span>
           <p>Une semaine plus tard, sans consulter le source, dans cet ordre :</p>
           <ul>
             <li><strong>Trouver un mot de passe valide.</strong> La transformation a été comprise et inversée sur un cas. Vérification : le crackme accepte la saisie.</li>
@@ -1968,7 +1968,7 @@ cmp -l crackme_v3 patch        <span class="c"># doit lister exactement une diff
           </div>
           <div class="res-item">
             <span class="rk">Référence permanente</span>
-            <h4>Reverse Engineering for Beginners — Dennis Yurichev</h4>
+            <h4>Reverse Engineering for Beginners : Dennis Yurichev</h4>
             <p>Gratuit, environ mille pages. Un fragment de C, puis sa traduction commentée en x86, x86-64, ARM et MIPS, avec et sans optimisations. Ouvrage de consultation.</p>
           </div>
           <div class="res-item">
@@ -1999,10 +1999,10 @@ cmp -l crackme_v3 patch        <span class="c"># doit lister exactement une diff
         <div class="bit">
           <span class="label">Projets de la même famille, chez 42 et Epitech, réutilisables ici</span>
           <ul>
-            <li><strong><code>rev_printf</code></strong> — réécrire <code>printf</code> avec ses conversions et sa liste d'arguments variable. Projet classique des deux écoles, et de loin le plus rentable pour l'objectif : dans un binaire, un appel à <code>printf</code> se reconnaît à la forme de sa chaîne de format et au nombre d'arguments passés.</li>
-            <li><strong><code>rev_split</code></strong> — découper une chaîne en tableau de chaînes allouées. Exercice d'allocation imbriquée, et de libération correcte en cas d'échec partiel.</li>
-            <li><strong><code>rev_gnl</code></strong> — lire une ligne de longueur inconnue sur un descripteur, avec un tampon statique conservé entre les appels. Introduit les variables statiques, qui se logent dans une section distincte du binaire et se repèrent à leur adresse fixe.</li>
-            <li><strong>Une liste chaînée complète</strong> — création, insertion, suppression, parcours. En analyse, une liste se reconnaît à un pointeur lu à un offset constant, puis déréférencé en boucle.</li>
+            <li><strong><code>rev_printf</code></strong>, réécrire <code>printf</code> avec ses conversions et sa liste d'arguments variable. Projet classique des deux écoles, et de loin le plus rentable pour l'objectif : dans un binaire, un appel à <code>printf</code> se reconnaît à la forme de sa chaîne de format et au nombre d'arguments passés.</li>
+            <li><strong><code>rev_split</code></strong> : découper une chaîne en tableau de chaînes allouées. Exercice d'allocation imbriquée, et de libération correcte en cas d'échec partiel.</li>
+            <li><strong><code>rev_gnl</code></strong> : lire une ligne de longueur inconnue sur un descripteur, avec un tampon statique conservé entre les appels. Introduit les variables statiques, qui se logent dans une section distincte du binaire et se repèrent à leur adresse fixe.</li>
+            <li><strong>Une liste chaînée complète</strong> : création, insertion, suppression, parcours. En analyse, une liste se reconnaît à un pointeur lu à un offset constant, puis déréférencé en boucle.</li>
           </ul>
         </div>
       </div>
@@ -2012,12 +2012,12 @@ cmp -l crackme_v3 patch        <span class="c"># doit lister exactement une diff
         <div class="bit">
           <span class="label">Dans l'ordre d'accessibilité</span>
           <ul>
-            <li><strong>Le C++ décompilé</strong> — tables de méthodes virtuelles, décoration des noms, volume de code généré par la bibliothèque standard.</li>
-            <li><strong>Go et Rust</strong> — exécutables statiques volumineux, conventions d'appel propres au langage, chaînes non terminées par un octet nul.</li>
-            <li><strong>Anti-débogage et empaquetage</strong> — détection de <code>ptrace</code>, sommes de contrôle du code, code chiffré dépaqueté à l'exécution, UPX et ses variantes modifiées.</li>
-            <li><strong>Les binaires Windows</strong> — format PE, convention d'appel différente, analyse depuis Linux avec Ghidra. Incontournable en CTF comme en analyse de malware.</li>
-            <li><strong>L'analyse de malware</strong> — l'analyse de binaires complétée par une méthodologie de confinement. <em>Practical Malware Analysis</em> est l'ouvrage de référence.</li>
-            <li><strong>L'exploitation</strong> — discipline voisine mais distincte : l'analyse cherche à comprendre, l'exploitation à détourner. Le C acquis ici sert aux deux, et le débordement de tampon rencontré aux leçons 1.7 et 2.5 en est la porte d'entrée.</li>
+            <li><strong>Le C++ décompilé</strong> : tables de méthodes virtuelles, décoration des noms, volume de code généré par la bibliothèque standard.</li>
+            <li><strong>Go et Rust</strong> : exécutables statiques volumineux, conventions d'appel propres au langage, chaînes non terminées par un octet nul.</li>
+            <li><strong>Anti-débogage et empaquetage</strong> : détection de <code>ptrace</code>, sommes de contrôle du code, code chiffré dépaqueté à l'exécution, UPX et ses variantes modifiées.</li>
+            <li><strong>Les binaires Windows</strong> : format PE, convention d'appel différente, analyse depuis Linux avec Ghidra. Incontournable en CTF comme en analyse de malware.</li>
+            <li><strong>L'analyse de malware</strong> : l'analyse de binaires complétée par une méthodologie de confinement. <em>Practical Malware Analysis</em> est l'ouvrage de référence.</li>
+            <li><strong>L'exploitation</strong>, discipline voisine mais distincte : l'analyse cherche à comprendre, l'exploitation à détourner. Le C acquis ici sert aux deux, et le débordement de tampon rencontré aux leçons 1.7 et 2.5 en est la porte d'entrée.</li>
           </ul>
         </div>
       </div>

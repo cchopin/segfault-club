@@ -17,7 +17,7 @@ Chaque exercice se rend dans le fichier indiqué, sous `solutions/`.
 
 ---
 
-## Série A — affichage sans printf
+## Série A : affichage sans printf
 
 | Exercice | Fichier | Autorisé |
 |---|---|---|
@@ -54,7 +54,7 @@ Identique à `printf("%x", n)`.
 
 ---
 
-## Série B — classification de caractères
+## Série B : classification de caractères
 
 | Exercice | Fichier | Autorisé |
 |---|---|---|
@@ -68,7 +68,7 @@ int rev_isdigit(int c);
 int rev_isalpha(int c);
 ```
 Renvoient une valeur non nulle si la condition est remplie, `0` sinon. Seule la
-nullité est comparée à celle de la libc, pas la valeur exacte — la libc n'est pas
+nullité est comparée à celle de la libc, pas la valeur exacte : la libc n'est pas
 tenue de renvoyer `1`, et le test en tient compte.
 
 ```c
@@ -85,7 +85,7 @@ est laissé à votre choix, à documenter en commentaire, et n'est pas testé.
 
 ---
 
-## Série C — chaînes et mémoire
+## Série C : chaînes et mémoire
 
 | Exercice | Fichier | Autorisé |
 |---|---|---|
@@ -123,7 +123,7 @@ premières versions échouent habituellement :
   touchent rien quand `n` vaut 0.
 - **`rev_memmove`** est correcte quand les zones se chevauchent, dans les deux
   sens. C'est la seule chose qui la distingue de `rev_memcpy`, et le test la
-  vérifie sur tous les décalages de −8 à +8.
+  vérifie sur tous les décalages de -8 à +8.
 - **`rev_strdup`** alloue, copie, et renvoie une zone modifiable et libérable.
   ASan signale la fuite si le test ne peut pas la libérer.
 - **`rev_atoi`** ignore les blancs initiaux (`" \t\n\v\f\r"`), accepte un signe
@@ -131,7 +131,7 @@ premières versions échouent habituellement :
 
 ---
 
-## Série D — représentation binaire
+## Série D : représentation binaire
 
 | Exercice | Fichier | Autorisé |
 |---|---|---|
@@ -150,8 +150,8 @@ séparateur ni retour à la ligne.
 unsigned int rev_swap_bytes(unsigned int n);
 ```
 Inverse l'ordre des quatre octets. `0x41424344` donne `0x44434241`. Le test
-s'appuie sur l'involution : appliquée deux fois, la fonction rend son entrée —
-propriété vérifiable sans connaître le résultat intermédiaire.
+s'appuie sur l'involution : appliquée deux fois, la fonction rend son entrée.
+La propriété est vérifiable sans connaître le résultat intermédiaire.
 
 ```c
 int rev_popcount(unsigned int n);
@@ -173,7 +173,7 @@ Chaque ligne couvre 16 octets :
 - décalage sur 8 chiffres hexadécimaux, puis **deux** espaces ;
 - 16 octets en `%02x` suivis d'un espace chacun, avec **un espace
   supplémentaire** après le huitième ;
-- **deux** espaces avant le `|` — le premier est celui qui suit le seizième
+- **deux** espaces avant le `|` : le premier est celui qui suit le seizième
   octet, le second est le séparateur ;
 - 16 caractères entre barres verticales, les octets hors de `[0x20, 0x7e]`
   remplacés par un point ;

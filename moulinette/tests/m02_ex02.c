@@ -18,7 +18,7 @@ int main(void)
         int at = signe(strcmp(paires[i][0], paires[i][1]));
         if (vu != at)
             ECHEC("rev_strcmp(\"%s\", \"%s\") a le signe %d, la libc %d "
-                  "— les octets se comparent en non signe",
+                  " : les octets se comparent en non signe",
                   paires[i][0], paires[i][1], vu, at);
     }
 

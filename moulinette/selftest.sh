@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# selftest.sh — verifie que la moulinette rend le bon verdict.
+# selftest.sh : verifie que la moulinette rend le bon verdict.
 #
 # Une moulinette qui dit toujours « OK » est pire qu'aucune moulinette. Chaque
 # jeu d'essai ci-dessous contient une faute d'un type precis, et le test echoue

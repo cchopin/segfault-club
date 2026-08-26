@@ -31,7 +31,7 @@ int main(void)
         rev_putstr(phrase);
         out = cap_end();
         if (strlen(out) != sizeof phrase - 1)
-            ECHEC("longueur ecrite %zu, attendu %zu — l'octet nul est-il ecrit ?",
+            ECHEC("longueur ecrite %zu, attendu %zu : l'octet nul est-il ecrit ?",
                   strlen(out), sizeof phrase - 1);
     }
 

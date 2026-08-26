@@ -1,4 +1,4 @@
-/* capture.h — redirige le descripteur 1 vers un tuyau, pour verifier la sortie
+/* capture.h : redirige le descripteur 1 vers un tuyau, pour verifier la sortie
  * des fonctions d'affichage. Fonctionne aussi bien pour write(1, ...) que pour
  * printf, puisque la redirection porte sur le descripteur lui-meme.
  *

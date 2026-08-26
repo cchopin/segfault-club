@@ -1,4 +1,4 @@
-/* verdict.h — protocole des tests.
+/* verdict.h : protocole des tests.
  *
  * Un test renvoie 0 s'il passe, 1 s'il echoue, et decrit l'ecart sur la sortie
  * d'erreur. La moulinette ne lit que le code de retour et la premiere ligne

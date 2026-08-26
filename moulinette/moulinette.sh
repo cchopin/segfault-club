@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# moulinette.sh — correction automatique des exercices de librev.
+# moulinette.sh : correction automatique des exercices de librev.
 #
 # Six controles par exercice :
 #   existe     le fichier attendu est present et non vide
@@ -13,7 +13,7 @@
 # Le controle « symboles » est le seul qui demande une explication : il lit les
 # symboles indefinis du fichier objet, c'est-a-dire tout ce que le code appelle
 # hors de lui-meme. C'est ainsi que la contrainte « fonctions autorisees » se
-# verifie — en analysant le binaire produit, pas en relisant le source.
+# verifie : en analysant le binaire produit, pas en relisant le source.
 
 set -uo pipefail
 
@@ -86,7 +86,7 @@ ${C_KO}La moulinette ne s'execute que sur Linux x86-64.${C_RAZ}
 Detecte : $(uname -s) $(uname -m)
 
 Elle lit des symboles ELF et s'appuie sur le comportement de gcc sous Linux.
-Ailleurs, elle rendrait des verdicts faux — ce qui est pire que pas de verdict.
+Ailleurs, elle rendrait des verdicts faux : ce qui est pire que pas de verdict.
 
 Trois solutions :
   docker run --rm -v "\$PWD:/work" ghcr.io/cchopin/segfault-club-moulinette
@@ -258,7 +258,7 @@ corrige() {
 # ------------------------------------------------------------------ passage --
 
 echo
-echo "${C_TITRE}segfault-club — moulinette${C_RAZ}"
+echo "${C_TITRE}segfault-club : moulinette${C_RAZ}"
 echo "  solutions : ${SOLUTIONS#"$RACINE"/}"
 echo "  balayage  : $([ -n "${MOULI_FULL:-}" ] && echo exhaustif || echo echantillon)"
 echo

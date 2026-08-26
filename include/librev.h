@@ -1,4 +1,4 @@
-/* librev.h — bibliotheque personnelle du programme « Le C par le desassemblage ».
+/* librev.h : bibliotheque personnelle du programme « Le C par le desassemblage ».
  *
  * Chaque prototype est un contrat : la moulinette verifie que votre definition
  * correspond exactement a la declaration ci-dessous. Ne modifiez pas ce fichier.

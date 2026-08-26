@@ -6,7 +6,7 @@ machine qu'elle produit. Objectif final : lire un binaire.
 **Le programme : [cchopin.github.io/segfault-club](https://cchopin.github.io/segfault-club/)**
 
 7 chapitres, 33 leçons, environ trois mois à raison de trois séances par
-semaine. Linux x86-64 uniquement — une seule architecture, un seul format de
+semaine. Linux x86-64 uniquement : une seule architecture, un seul format de
 binaire, un seul débogueur.
 
 ---
@@ -35,8 +35,8 @@ bibliothèque personnelle, fonction par fonction : 21 fonctions, du `putchar`
 
 La différence tient à ce qu'on en fait. **Chaque fonction est ensuite mise en
 regard de son équivalent libc dans le désassembleur.** À l'arrivée, une
-trentaine de fonctions standard sont reconnaissables à leur forme compilée —
-c'est exactement la compétence qui permet de s'orienter dans un binaire
+trentaine de fonctions standard sont reconnaissables à leur forme compilée.
+C'est exactement la compétence qui permet de s'orienter dans un binaire
 dépouillé, où plus aucun nom ne subsiste.
 
 Les contrats sont dans [`SPEC.md`](SPEC.md).
@@ -65,7 +65,7 @@ nm -u rev_strlen.o
 ```
 
 Un symbole indéfini est un appel vers l'extérieur. Si la série n'autorise que
-`write` et que `strlen` apparaît, la contrainte est violée — et le constat est
+`write` et que `strlen` apparaît, la contrainte est violée, et le constat est
 mécanique, pas déclaratif. Autrement dit, **la moulinette applique la règle en
 analysant le binaire produit**, ce qui est précisément la compétence que le
 programme enseigne. L'outil de correction est lui-même un exercice.
@@ -113,9 +113,9 @@ passe en exhaustif : les 4 294 967 296 valeurs d'un `unsigned int` pour
 ### Auto-test
 
 Une moulinette qui dit toujours « OK » est pire qu'aucune moulinette.
-`./moulinette/selftest.sh` lui soumet cinq fautes délibérées — avertissement de
+`./moulinette/selftest.sh` lui soumet cinq fautes délibérées (avertissement de
 compilation, prototype non conforme, appel interdit, test qui échoue, exercice
-non rendu — et échoue si l'une d'elles passe. Le workflow le lance avant chaque
+non rendu) et échoue si l'une d'elles passe. Le workflow le lance avant chaque
 correction.
 
 ---
@@ -124,7 +124,7 @@ correction.
 
 ```
 docs/                  le programme, publié par GitHub Pages
-include/librev.h       les 21 prototypes — le contrat
+include/librev.h       les 21 prototypes : le contrat
 SPEC.md                les contrats détaillés, cas limites compris
 solutions/             vos fichiers
 moulinette/
@@ -149,8 +149,8 @@ Deux réglages, une fois pour toutes, dans les paramètres du dépôt :
 
 ## Licences
 
-Le code — moulinette, tests, configuration — est sous [MIT](LICENSE).
-Le contenu pédagogique — `docs/`, `SPEC.md`, les énoncés — est sous
+Le code (moulinette, tests, configuration) est sous [MIT](LICENSE).
+Le contenu pédagogique (`docs/`, `SPEC.md`, les énoncés) est sous
 [CC BY-SA 4.0](LICENSE-CONTENU.md).
 
 ## Références

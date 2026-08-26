@@ -14,6 +14,6 @@ solutions/
 
 Cette arborescence paraît excessive pour des fonctions de dix lignes. Elle rend
 le corpus consultable trois mois plus tard, quand le chapitre 5 demande de
-désassembler tout ce qui précède — et c'est à ce moment-là qu'elle se justifie.
+désassembler tout ce qui précède, et c'est à ce moment-là qu'elle se justifie.
 
 N'écrivez pas de `main` dans ces fichiers : la moulinette fournit le sien.
