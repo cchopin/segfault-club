@@ -3,76 +3,24 @@
 Apprendre le C en partant de zéro, en vérifiant chaque notion dans le code
 machine qu'elle produit. Objectif final : lire un binaire.
 
-**Le programme : [cchopin.github.io/segfault-club](https://cchopin.github.io/segfault-club/)**
+**Le cours se lit ici : [cchopin.github.io/segfault-club](https://cchopin.github.io/segfault-club/)**
 
-7 chapitres, 33 leçons, environ trois mois à raison de trois séances par
-semaine. Linux x86-64 uniquement : une seule architecture, un seul format de
-binaire, un seul débogueur.
+Ce dépôt contient les exercices du cours et le correcteur qui les note.
 
 ---
 
-## Le principe
+## Ce qu'il vous faut
 
-La plupart des cours de C enseignent le langage. Celui-ci enseigne le langage
-**et** ce que le compilateur en fait, dans le même mouvement. Chaque notion est
-suivie d'un aller-retour vers l'assembleur produit :
-
-1. écrire une fonction courte, au prototype imposé ;
-2. **prédire** par écrit ce que la machine va faire ;
-3. exécuter le programme et son test ;
-4. laisser un `diff` trancher.
-
-La quatrième étape est la raison d'être du dépôt. Une question sans moyen de
-vérification laisse une croyance fausse en place, et on ne le saura jamais. Ici,
-chaque exercice indique la commande, le test ou l'avertissement du compilateur
-qui donne la réponse.
-
-## librev
-
-Comme *libft* à 42 ou *libmy* à Epitech, le programme construit une
-bibliothèque personnelle, fonction par fonction : 21 fonctions, du `putchar`
-écrit sur `write` jusqu'au vidage hexadécimal.
-
-La différence tient à ce qu'on en fait. **Chaque fonction est ensuite mise en
-regard de son équivalent libc dans le désassembleur.** À l'arrivée, une
-trentaine de fonctions standard sont reconnaissables à leur forme compilée.
-C'est exactement la compétence qui permet de s'orienter dans un binaire
-dépouillé, où plus aucun nom ne subsiste.
-
-Les contrats sont dans [`SPEC.md`](SPEC.md).
-
----
-
-## La moulinette
-
-Six contrôles par exercice :
-
-| Contrôle | Ce qu'il vérifie |
-|---|---|
-| `existe` | le fichier attendu est présent |
-| `compile` | `-Wall -Wextra -Werror` ne produit ni erreur ni avertissement |
-| `proto` | la signature correspond exactement au contrat |
-| `symboles` | aucun appel externe non autorisé |
-| `norme` | aucune fonction ne dépasse 25 lignes (indicatif) |
-| `test` | le test unitaire passe, sous ASan et UBSan |
-
-Le contrôle `symboles` mérite un mot. La contrainte « fonctions autorisées »,
-héritée des piscines de 42, se vérifie ici en lisant les **symboles indéfinis
-du fichier objet** :
+Une machine **Linux x86-64** avec le compilateur et les outils binaires.
+Serveur distant, machine virtuelle ou conteneur, peu importe.
 
 ```sh
-nm -u rev_strlen.o
+sudo apt install build-essential binutils file
 ```
 
-Un symbole indéfini est un appel vers l'extérieur. Si la série n'autorise que
-`write` et que `strlen` apparaît, la contrainte est violée, et le constat est
-mécanique, pas déclaratif. Autrement dit, **la moulinette applique la règle en
-analysant le binaire produit**, ce qui est précisément la compétence que le
-programme enseigne. L'outil de correction est lui-même un exercice.
+Sur macOS ou Windows, voyez [Sans machine Linux](#sans-machine-linux) plus bas.
 
-### Trois façons de la lancer
-
-**Sur une machine Linux x86-64**
+## Démarrer
 
 ```sh
 git clone https://github.com/cchopin/segfault-club
@@ -80,85 +28,155 @@ cd segfault-club
 ./moulinette/moulinette.sh
 ```
 
-Ailleurs, elle refuse de s'exécuter plutôt que de rendre des verdicts faux : un
-mauvais rouge décourage plus qu'une absence de verdict.
+Tout s'affiche en `[--]`, c'est normal : vous n'avez encore rien rendu.
 
-**Avec Docker, depuis n'importe quel système**
+---
+
+## Faire son premier exercice
+
+Trois gestes, toujours les mêmes.
+
+### 1. Lire le contrat
+
+Le manifeste donne le prototype exact, ce que vous avez le droit d'appeler, et
+où déposer votre fichier.
+
+```sh
+$ grep '^a00' moulinette/manifest.tsv
+a00  A  rev_putchar  int rev_putchar(char c)  write  solutions/serie-a/ex00/rev_putchar.c  a00.c
+```
+
+À lire ainsi : écrire `int rev_putchar(char c)` dans
+`solutions/serie-a/ex00/rev_putchar.c`, sans appeler autre chose que `write`.
+
+Les cas limites de chaque fonction sont dans [`SPEC.md`](SPEC.md).
+
+### 2. Écrire la fonction
+
+Rien d'autre. Pas de `main` : le correcteur fournit le sien.
+
+```c
+#include <unistd.h>
+
+int rev_putchar(char c)
+{
+    return (int)write(1, &c, 1);
+}
+```
+
+### 3. Corriger
+
+`-e` limite la correction à un seul exercice.
+
+```sh
+$ ./moulinette/moulinette.sh -e a00
+
+  programmation
+  serie A
+    [OK]  a00        rev_putchar
+```
+
+Sans `-e`, tout est corrigé.
+
+---
+
+## Lire les verdicts
+
+```
+[OK]  a00   rev_putchar
+[KO]  c00   rev_strlen      appel non autorise : strlen (autorise : -)
+[KO]  c02   rev_strcmp      test : rev_strcmp("\xff", "a") a le signe -1, la libc 1
+[KO]  a02   rev_putnbr      compilation : rev_putnbr.c:9:5: error: unused variable 'i'
+[--]  e00   rev_substr      a rendre : solutions/serie-e/ex00/rev_substr.c
+```
+
+Six contrôles, dans cet ordre : le fichier existe, il compile sans le moindre
+avertissement sous `-Wall -Wextra -Werror`, sa signature correspond au
+contrat, il n'appelle rien d'interdit, aucune fonction ne dépasse 25 lignes
+(simple avertissement), et le test unitaire passe sous ASan et UBSan.
+
+Le quatrième surprend souvent. La liste des fonctions autorisées n'est pas
+vérifiée en relisant votre code, mais en lisant les **symboles indéfinis du
+fichier objet** :
+
+```sh
+$ nm -u rev_strlen.o
+                 U strlen
+```
+
+Un symbole indéfini est un appel vers l'extérieur, et il n'y a pas moyen de le
+dissimuler. C'est aussi, accessoirement, la première technique d'analyse que le
+cours enseigne.
+
+---
+
+## Les exercices
+
+**Programmation, 35 exercices.** Vous construisez `librev`, votre bibliothèque
+personnelle, sur le modèle de *libft* à 42 ou *libmy* à Epitech.
+
+| Série | Sujet | Identifiants |
+|---|---|---|
+| A | affichage sans `printf`, uniquement avec `write` | `a00` à `a03` |
+| B | classification de caractères | `b00` à `b03` |
+| C | chaînes et mémoire | `c00` à `c08` |
+| D | représentation binaire | `d00` à `d03` |
+| E | allocation et listes chaînées | `e00` à `e07` |
+| F | XOR, base64, CRC-32 | `f00` à `f04` |
+| G | le projet `rev_printf` | `g00` |
+
+**Analyse, 5 exercices.** Le dépôt livre des crackmes compilés dans
+`crackmes/`, dont les sources ne sont pas publiées. Vous rendez un mot de passe
+trouvé, un générateur de clés, un binaire modifié d'un seul octet, ou un
+fichier de données fabriqué. Le correcteur ne détient aucun corrigé : il soumet
+votre réponse au binaire, qui répond lui-même.
+
+**Prédiction, 6 exercices.** Vous écrivez ce que vous attendez avant de
+compiler, et le correcteur laisse la chaîne d'outils trancher.
+
+```sh
+$ echo 12 > solutions/prediction/ex00/reponse.txt
+$ ./moulinette/moulinette.sh -e pr00
+    [OK]  pr00       Taille en octets de struct { char a; int b; char c; }
+```
+
+La bonne réponse n'est jamais affichée, seulement le verdict.
+
+---
+
+## Options utiles
+
+```
+-e, --exercice ID     ne corriger qu'un exercice (ex. c06), répétable
+-f, --full            balayages exhaustifs au lieu d'échantillons (lent)
+    --strict-norme    la limite de 25 lignes devient bloquante
+    --no-color        sortie sans couleur
+```
+
+`./moulinette/moulinette.sh --help` donne la liste complète.
+
+---
+
+## Sans machine Linux
+
+Avec Docker, depuis n'importe quel système :
 
 ```sh
 docker run --rm -v "$PWD:/work" ghcr.io/cchopin/segfault-club-moulinette
 ```
 
-**Sur GitHub, à chaque push**
+Ou sur GitHub : cliquez sur **Use this template** pour obtenir votre propre
+dépôt, écrivez vos solutions, poussez. Un workflow corrige à chaque envoi et
+affiche le résultat sur le commit.
 
-Cliquez sur **Use this template** pour obtenir votre propre dépôt, écrivez vos
-solutions dans `solutions/`, poussez. Le workflow lance la moulinette et affiche
-une coche verte ou une croix rouge sur le commit.
-
-### Options
-
-```
--s, --solutions DIR   répertoire des solutions (défaut : ./solutions)
--e, --exercice ID     ne corriger qu'un exercice (ex. m02-ex06), répétable
--f, --full            balayages exhaustifs au lieu d'échantillons (lent)
-    --strict-norme    la norme devient bloquante
-    --exiger-tout     un exercice non rendu compte comme un échec
-    --no-color        sortie sans couleur
-```
-
-Par défaut, les tests balayables échantillonnent leur domaine. `--full` les
-passe en exhaustif : les 4 294 967 296 valeurs d'un `unsigned int` pour
-`rev_popcount`, ce qui prend plusieurs minutes mais ne laisse aucun cas de côté.
-
-### Auto-test
-
-Une moulinette qui dit toujours « OK » est pire qu'aucune moulinette.
-`./moulinette/selftest.sh` lui soumet cinq fautes délibérées (avertissement de
-compilation, prototype non conforme, appel interdit, test qui échoue, exercice
-non rendu) et échoue si l'une d'elles passe. Le workflow le lance avant chaque
-correction.
+Le correcteur refuse de tourner ailleurs que sur Linux x86-64. C'est
+volontaire : il lit des symboles ELF, et ailleurs il rendrait des verdicts
+faux.
 
 ---
 
-## Structure
+Pour reprendre, modifier ou étendre le dépôt, voir
+[`MAINTENANCE.md`](MAINTENANCE.md).
 
-```
-docs/                  le programme, publié par GitHub Pages
-include/librev.h       les 21 prototypes : le contrat
-SPEC.md                les contrats détaillés, cas limites compris
-solutions/             vos fichiers
-moulinette/
-  moulinette.sh        le correcteur
-  manifest.tsv         un exercice par ligne : prototype, appels autorisés, test
-  tests/               un test unitaire par fonction
-  selftest/            fautes délibérées, pour vérifier le correcteur
-  lib/norme.awk        compteur de lignes par fonction
-Dockerfile             image de correction reproductible
-```
-
-Le manifeste est le contrat central : ajouter un exercice, c'est ajouter une
-ligne et un fichier de test.
-
-## Mise en service
-
-Deux réglages, une fois pour toutes, dans les paramètres du dépôt :
-
-- **Settings → Pages → Source : GitHub Actions**, pour publier `docs/`.
-- **Settings → General → Template repository**, pour que d'autres puissent
-  partir de ce squelette.
-
-## Licences
-
-Le code (moulinette, tests, configuration) est sous [MIT](LICENSE).
-Le contenu pédagogique (`docs/`, `SPEC.md`, les énoncés) est sous
+Code sous [MIT](LICENSE), contenu pédagogique sous
 [CC BY-SA 4.0](LICENSE-CONTENU.md).
-
-## Références
-
-Le programme s'appuie sur des ressources extérieures, toutes gratuites :
-[pwn.college](https://pwn.college),
-*Reverse Engineering for Beginners* de Dennis Yurichev,
-[Compiler Explorer](https://godbolt.org),
-[picoCTF](https://picoctf.org),
-[crackmes.one](https://crackmes.one) et
-[microcorruption](https://microcorruption.com).
