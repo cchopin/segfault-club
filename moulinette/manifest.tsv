@@ -1,0 +1,23 @@
+# id	serie	fonction	prototype	autorise	source	test
+# autorise : liste separee par des virgules, "-" si aucune, "librev" = les autres fonctions rev_*
+m01-ex00	A	rev_putchar	int rev_putchar(char c)	write	solutions/m01/ex00/rev_putchar.c	m01_ex00.c
+m01-ex01	A	rev_putstr	int rev_putstr(const char *s)	write,librev	solutions/m01/ex01/rev_putstr.c	m01_ex01.c
+m01-ex02	A	rev_putnbr	void rev_putnbr(int n)	write,librev	solutions/m01/ex02/rev_putnbr.c	m01_ex02.c
+m01-ex03	A	rev_puthex	void rev_puthex(unsigned int n)	write,librev	solutions/m01/ex03/rev_puthex.c	m01_ex03.c
+m01b-ex00	B	rev_isdigit	int rev_isdigit(int c)	-	solutions/m01b/ex00/rev_isdigit.c	m01b_ex00.c
+m01b-ex01	B	rev_isalpha	int rev_isalpha(int c)	-	solutions/m01b/ex01/rev_isalpha.c	m01b_ex01.c
+m01b-ex02	B	rev_toupper	int rev_toupper(int c)	-	solutions/m01b/ex02/rev_toupper.c	m01b_ex02.c
+m01b-ex03	B	rev_abs	int rev_abs(int n)	-	solutions/m01b/ex03/rev_abs.c	m01b_ex03.c
+m02-ex00	C	rev_strlen	size_t rev_strlen(const char *s)	-	solutions/m02/ex00/rev_strlen.c	m02_ex00.c
+m02-ex01	C	rev_strcpy	char *rev_strcpy(char *dst, const char *src)	-	solutions/m02/ex01/rev_strcpy.c	m02_ex01.c
+m02-ex02	C	rev_strcmp	int rev_strcmp(const char *a, const char *b)	-	solutions/m02/ex02/rev_strcmp.c	m02_ex02.c
+m02-ex03	C	rev_strchr	char *rev_strchr(const char *s, int c)	-	solutions/m02/ex03/rev_strchr.c	m02_ex03.c
+m02-ex04	C	rev_memset	void *rev_memset(void *b, int c, size_t n)	-	solutions/m02/ex04/rev_memset.c	m02_ex04.c
+m02-ex05	C	rev_memcpy	void *rev_memcpy(void *dst, const void *src, size_t n)	-	solutions/m02/ex05/rev_memcpy.c	m02_ex05.c
+m02-ex06	C	rev_memmove	void *rev_memmove(void *dst, const void *src, size_t n)	-	solutions/m02/ex06/rev_memmove.c	m02_ex06.c
+m02-ex07	C	rev_strdup	char *rev_strdup(const char *s)	malloc,librev	solutions/m02/ex07/rev_strdup.c	m02_ex07.c
+m02-ex08	C	rev_atoi	int rev_atoi(const char *s)	-	solutions/m02/ex08/rev_atoi.c	m02_ex08.c
+m04-ex00	D	rev_putbits	void rev_putbits(unsigned int n)	write,librev	solutions/m04/ex00/rev_putbits.c	m04_ex00.c
+m04-ex01	D	rev_swap_bytes	unsigned int rev_swap_bytes(unsigned int n)	-	solutions/m04/ex01/rev_swap_bytes.c	m04_ex01.c
+m04-ex02	D	rev_popcount	int rev_popcount(unsigned int n)	-	solutions/m04/ex02/rev_popcount.c	m04_ex02.c
+m04-ex03	D	rev_hexdump	void rev_hexdump(const void *p, size_t n)	write,librev	solutions/m04/ex03/rev_hexdump.c	m04_ex03.c
