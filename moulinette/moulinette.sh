@@ -10,6 +10,13 @@
 #   norme      aucune fonction ne depasse 25 lignes (indicatif par defaut)
 #   test       le test unitaire passe, sous ASan et UBSan
 #
+# Deux autres familles d'exercices existent, avec leur propre manifeste :
+#   analyse     un crackme livre compile, note en le faisant tourner. La
+#               moulinette ne detient aucun corrige : c'est le binaire qui
+#               accepte ou refuse ce que l'etudiant propose.
+#   prediction  l'etudiant ecrit ce qu'il attend, la chaine d'outils tranche.
+#               La bonne reponse n'est jamais affichee, seulement le verdict.
+#
 # Le controle « symboles » est le seul qui demande une explication : il lit les
 # symboles indefinis du fichier objet, c'est-a-dire tout ce que le code appelle
 # hors de lui-meme. C'est ainsi que la contrainte « fonctions autorisees » se
@@ -22,6 +29,8 @@ set -uo pipefail
 ICI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RACINE="$(cd "$ICI/.." && pwd)"
 MANIFESTE="$ICI/manifest.tsv"
+MANIFESTE_ANALYSE="$ICI/manifest-analyse.tsv"
+MANIFESTE_PREDICTION="$ICI/manifest-prediction.tsv"
 TESTS="$ICI/tests"
 NORME_AWK="$ICI/lib/norme.awk"
 
@@ -40,7 +49,7 @@ aide() {
 Usage : moulinette.sh [options]
 
   -s, --solutions DIR   repertoire des solutions (defaut : ./solutions)
-  -e, --exercice ID     ne corriger qu'un exercice (ex. m02-ex06), repetable
+  -e, --exercice ID     ne corriger qu'un exercice (ex. c06), repetable
   -f, --full            balayages exhaustifs au lieu d'echantillons (lent)
       --strict-norme    la norme devient bloquante
       --exiger-tout     un exercice non rendu compte comme un echec
@@ -182,7 +191,11 @@ corrige() {
     fi
 
     # --- proto ---
-    { echo '#include <stddef.h>'; echo "$prototype;"; } > "$TMP/proto.h"
+    {
+        echo '#include <stddef.h>'
+        echo '#include "librev.h"'     # pour les types declares par la bibliotheque
+        echo "$prototype;"
+    } > "$TMP/proto.h"
     # shellcheck disable=SC2086
     if ! sortie="$(cc $CFLAGS_STRICT -I"$RACINE/include" -include "$TMP/proto.h" \
                       -c "$src" -o "$TMP/p.o" 2>&1)"; then
@@ -255,6 +268,129 @@ corrige() {
     return 0
 }
 
+
+# ------------------------------------------------------- exercices d'analyse --
+
+corrige_analyse() {
+    local id="$1" titre="$2" binaire="$3" mode="$4" param="$5" rendu="$6"
+    local bin="$RACINE/$binaire"
+    local dep="$SOLUTIONS/${rendu#solutions/}"
+    local sortie cle essai i n ok distinctes t_orig t_patch ecarts
+
+    DETAIL=""
+    NORME_AVERT=""
+
+    if [ ! -x "$bin" ]; then DETAIL="crackme absent : $binaire"; return 1; fi
+    if [ ! -s "$dep" ]; then DETAIL="a rendre : $rendu"; return 2; fi
+
+    case "$mode" in
+      reponse)
+        cle="$(head -1 "$dep" | tr -d '\r\n')"
+        if [ -z "$cle" ]; then DETAIL="le fichier de reponse est vide"; return 2; fi
+        if sortie="$(timeout 20 "$bin" "$cle" 2>&1)" && \
+           printf '%s' "$sortie" | grep -q "acces autorise"; then
+            return 0
+        fi
+        DETAIL="le crackme refuse la reponse proposee"
+        return 1 ;;
+
+      fichier)
+        if sortie="$(timeout 20 "$bin" "$dep" 2>&1)" && \
+           printf '%s' "$sortie" | grep -q "acces autorise"; then
+            return 0
+        fi
+        DETAIL="le crackme refuse le fichier fourni"
+        return 1 ;;
+
+      keygen)
+        # shellcheck disable=SC2086
+        if ! sortie="$(cc $CFLAGS_STRICT -I"$RACINE/include" "$dep" -o "$TMP/keygen" 2>&1)"; then
+            DETAIL="le generateur ne compile pas : $(printf '%s' "$sortie" | head -1)"
+            return 1
+        fi
+        n="$param"; ok=0
+        : > "$TMP/cles.txt"
+        for ((i = 1; i <= n; i++)); do
+            cle="$(timeout 10 "$TMP/keygen" "$i" 2>/dev/null | head -1 | tr -d '\r\n')"
+            [ -n "$cle" ] || continue
+            printf '%s\n' "$cle" >> "$TMP/cles.txt"
+            if timeout 10 "$bin" "$cle" 2>/dev/null | grep -q "acces autorise"; then
+                ok=$((ok + 1))
+            fi
+        done
+        distinctes="$(sort -u "$TMP/cles.txt" | wc -l | tr -d ' ')"
+        if [ "$ok" -lt "$n" ]; then
+            DETAIL="$ok cles acceptees sur $n"
+            return 1
+        fi
+        if [ "$distinctes" -lt $((n / 4)) ]; then
+            DETAIL="$distinctes cles distinctes sur $n : un generateur doit varier"
+            return 1
+        fi
+        return 0 ;;
+
+      patch)
+        t_orig="$(stat -c%s "$bin")"
+        t_patch="$(stat -c%s "$dep")"
+        if [ "$t_orig" != "$t_patch" ]; then
+            DETAIL="taille modifiee : $t_patch octets contre $t_orig"
+            return 1
+        fi
+        ecarts="$(cmp -l "$bin" "$dep" | wc -l | tr -d ' ')"
+        if [ "$ecarts" -eq 0 ]; then
+            DETAIL="le binaire rendu est identique a l'original"
+            return 1
+        fi
+        if [ "$ecarts" -gt "$param" ]; then
+            DETAIL="$ecarts octets modifies, la consigne en autorise $param"
+            return 1
+        fi
+        cp "$dep" "$TMP/patch" && chmod +x "$TMP/patch"
+        for essai in zzz 000000 saisie-quelconque; do
+            if ! timeout 10 "$TMP/patch" "$essai" 2>/dev/null | grep -q "acces autorise"; then
+                DETAIL="le binaire modifie refuse encore la saisie « $essai »"
+                return 1
+            fi
+        done
+        return 0 ;;
+    esac
+
+    DETAIL="mode inconnu dans le manifeste : $mode"
+    return 1
+}
+
+# ---------------------------------------------------- exercices de prediction --
+
+normalise() {
+    head -1 | tr -d '\r' | tr '[:upper:]' '[:lower:]' | sed 's/^ *//; s/ *$//; s/  */ /g'
+}
+
+corrige_prediction() {
+    local id="$1" question="$2" rendu="$3" verite="$4"
+    local dep="$SOLUTIONS/${rendu#solutions/}"
+    local script="$ICI/prediction/$verite"
+    local donnee attendue
+
+    DETAIL=""
+    NORME_AVERT=""
+
+    if [ ! -f "$script" ]; then DETAIL="script de verification absent : $verite"; return 1; fi
+    if [ ! -s "$dep" ]; then DETAIL="a rendre : $rendu"; return 2; fi
+
+    donnee="$(normalise < "$dep")"
+    attendue="$(bash "$script" 2>/dev/null | normalise)"
+
+    if [ -z "$attendue" ]; then
+        DETAIL="la verification n'a rien produit, chaine d'outils incomplete ?"
+        return 1
+    fi
+    if [ "$donnee" = "$attendue" ]; then return 0; fi
+
+    # La bonne reponse n'est deliberement pas affichee.
+    DETAIL="prediction « $donnee » incorrecte"
+    return 1
+}
+
 # ------------------------------------------------------------------ passage --
 
 echo
@@ -267,31 +403,62 @@ construit_archive
 
 n_ok=0; n_ko=0; n_na=0; n_total=0; serie_vue=""
 
+retenu() {
+    [ -z "$FILTRE" ] && return 0
+    case " $FILTRE " in *" $1 "*) return 0 ;; *) return 1 ;; esac
+}
+
+rapporte() {
+    local code="$1" id="$2" libelle="$3" large="${4:-16}"
+    case "$code" in
+        0) n_ok=$((n_ok + 1))
+           printf "    %s[OK]%s  %-10s %-${large}s" "$C_OK" "$C_RAZ" "$id" "$libelle"
+           [ -n "$NORME_AVERT" ] && printf '%snorme : %s%s' "$C_NA" "$NORME_AVERT" "$C_RAZ"
+           printf '\n' ;;
+        2) n_na=$((n_na + 1))
+           printf "    %s[--]  %-10s %-${large}s%s%s\n" "$C_NA" "$id" "$libelle" "$DETAIL" "$C_RAZ" ;;
+        *) n_ko=$((n_ko + 1))
+           printf "    %s[KO]%s  %-10s %-${large}s%s\n" "$C_KO" "$C_RAZ" "$id" "$libelle" "$DETAIL" ;;
+    esac
+}
+
+echo "  ${C_TITRE}programmation${C_RAZ}"
+
 while IFS=$'\t' read -r id serie fonction prototype autorise source test; do
     case "$id" in ''|'#'*) continue ;; esac
-    if [ -n "$FILTRE" ]; then
-        case " $FILTRE " in *" $id "*) ;; *) continue ;; esac
-    fi
+    retenu "$id" || continue
     n_total=$((n_total + 1))
 
     if [ "$serie" != "$serie_vue" ]; then
-        [ -n "$serie_vue" ] && echo
         echo "  ${C_ACC}serie $serie${C_RAZ}"
         serie_vue="$serie"
     fi
 
     corrige "$id" "$fonction" "$prototype" "$autorise" "$source" "$test"
-    case $? in
-        0) n_ok=$((n_ok + 1))
-           printf '    %s[OK]%s  %-10s %-16s' "$C_OK" "$C_RAZ" "$id" "$fonction"
-           [ -n "$NORME_AVERT" ] && printf '%snorme : %s%s' "$C_NA" "$NORME_AVERT" "$C_RAZ"
-           printf '\n' ;;
-        2) n_na=$((n_na + 1))
-           printf '    %s[--]  %-10s %-16s%s%s\n' "$C_NA" "$id" "$fonction" "$DETAIL" "$C_RAZ" ;;
-        *) n_ko=$((n_ko + 1))
-           printf '    %s[KO]%s  %-10s %-16s%s\n' "$C_KO" "$C_RAZ" "$id" "$fonction" "$DETAIL" ;;
-    esac
+    rapporte $? "$id" "$fonction"
 done < "$MANIFESTE"
+
+echo
+echo "  ${C_TITRE}analyse de binaires${C_RAZ}"
+
+while IFS=$'\t' read -r id serie titre binaire mode param rendu; do
+    case "$id" in ''|'#'*) continue ;; esac
+    retenu "$id" || continue
+    n_total=$((n_total + 1))
+    corrige_analyse "$id" "$titre" "$binaire" "$mode" "$param" "$rendu"
+    rapporte $? "$id" "$titre" 32
+done < "$MANIFESTE_ANALYSE"
+
+echo
+echo "  ${C_TITRE}prediction${C_RAZ}"
+
+while IFS=$'\t' read -r id serie question rendu verite; do
+    case "$id" in ''|'#'*) continue ;; esac
+    retenu "$id" || continue
+    n_total=$((n_total + 1))
+    corrige_prediction "$id" "$question" "$rendu" "$verite"
+    rapporte $? "$id" "$question" 56
+done < "$MANIFESTE_PREDICTION"
 
 echo
 echo "  ------------------------------------------------------------"

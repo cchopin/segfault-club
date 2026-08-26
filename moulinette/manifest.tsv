@@ -1,23 +1,37 @@
 # id	serie	fonction	prototype	autorise	source	test
 # autorise : liste separee par des virgules, "-" si aucune, "librev" = les autres fonctions rev_*
-m01-ex00	A	rev_putchar	int rev_putchar(char c)	write	solutions/m01/ex00/rev_putchar.c	m01_ex00.c
-m01-ex01	A	rev_putstr	int rev_putstr(const char *s)	write,librev	solutions/m01/ex01/rev_putstr.c	m01_ex01.c
-m01-ex02	A	rev_putnbr	void rev_putnbr(int n)	write,librev	solutions/m01/ex02/rev_putnbr.c	m01_ex02.c
-m01-ex03	A	rev_puthex	void rev_puthex(unsigned int n)	write,librev	solutions/m01/ex03/rev_puthex.c	m01_ex03.c
-m01b-ex00	B	rev_isdigit	int rev_isdigit(int c)	-	solutions/m01b/ex00/rev_isdigit.c	m01b_ex00.c
-m01b-ex01	B	rev_isalpha	int rev_isalpha(int c)	-	solutions/m01b/ex01/rev_isalpha.c	m01b_ex01.c
-m01b-ex02	B	rev_toupper	int rev_toupper(int c)	-	solutions/m01b/ex02/rev_toupper.c	m01b_ex02.c
-m01b-ex03	B	rev_abs	int rev_abs(int n)	-	solutions/m01b/ex03/rev_abs.c	m01b_ex03.c
-m02-ex00	C	rev_strlen	size_t rev_strlen(const char *s)	-	solutions/m02/ex00/rev_strlen.c	m02_ex00.c
-m02-ex01	C	rev_strcpy	char *rev_strcpy(char *dst, const char *src)	-	solutions/m02/ex01/rev_strcpy.c	m02_ex01.c
-m02-ex02	C	rev_strcmp	int rev_strcmp(const char *a, const char *b)	-	solutions/m02/ex02/rev_strcmp.c	m02_ex02.c
-m02-ex03	C	rev_strchr	char *rev_strchr(const char *s, int c)	-	solutions/m02/ex03/rev_strchr.c	m02_ex03.c
-m02-ex04	C	rev_memset	void *rev_memset(void *b, int c, size_t n)	-	solutions/m02/ex04/rev_memset.c	m02_ex04.c
-m02-ex05	C	rev_memcpy	void *rev_memcpy(void *dst, const void *src, size_t n)	-	solutions/m02/ex05/rev_memcpy.c	m02_ex05.c
-m02-ex06	C	rev_memmove	void *rev_memmove(void *dst, const void *src, size_t n)	-	solutions/m02/ex06/rev_memmove.c	m02_ex06.c
-m02-ex07	C	rev_strdup	char *rev_strdup(const char *s)	malloc,librev	solutions/m02/ex07/rev_strdup.c	m02_ex07.c
-m02-ex08	C	rev_atoi	int rev_atoi(const char *s)	-	solutions/m02/ex08/rev_atoi.c	m02_ex08.c
-m04-ex00	D	rev_putbits	void rev_putbits(unsigned int n)	write,librev	solutions/m04/ex00/rev_putbits.c	m04_ex00.c
-m04-ex01	D	rev_swap_bytes	unsigned int rev_swap_bytes(unsigned int n)	-	solutions/m04/ex01/rev_swap_bytes.c	m04_ex01.c
-m04-ex02	D	rev_popcount	int rev_popcount(unsigned int n)	-	solutions/m04/ex02/rev_popcount.c	m04_ex02.c
-m04-ex03	D	rev_hexdump	void rev_hexdump(const void *p, size_t n)	write,librev	solutions/m04/ex03/rev_hexdump.c	m04_ex03.c
+a00	A	rev_putchar	int rev_putchar(char c)	write	solutions/serie-a/ex00/rev_putchar.c	a00.c
+a01	A	rev_putstr	int rev_putstr(const char *s)	write,librev	solutions/serie-a/ex01/rev_putstr.c	a01.c
+a02	A	rev_putnbr	void rev_putnbr(int n)	write,librev	solutions/serie-a/ex02/rev_putnbr.c	a02.c
+a03	A	rev_puthex	void rev_puthex(unsigned int n)	write,librev	solutions/serie-a/ex03/rev_puthex.c	a03.c
+b00	B	rev_isdigit	int rev_isdigit(int c)	-	solutions/serie-b/ex00/rev_isdigit.c	b00.c
+b01	B	rev_isalpha	int rev_isalpha(int c)	-	solutions/serie-b/ex01/rev_isalpha.c	b01.c
+b02	B	rev_toupper	int rev_toupper(int c)	-	solutions/serie-b/ex02/rev_toupper.c	b02.c
+b03	B	rev_abs	int rev_abs(int n)	-	solutions/serie-b/ex03/rev_abs.c	b03.c
+c00	C	rev_strlen	size_t rev_strlen(const char *s)	-	solutions/serie-c/ex00/rev_strlen.c	c00.c
+c01	C	rev_strcpy	char *rev_strcpy(char *dst, const char *src)	-	solutions/serie-c/ex01/rev_strcpy.c	c01.c
+c02	C	rev_strcmp	int rev_strcmp(const char *a, const char *b)	-	solutions/serie-c/ex02/rev_strcmp.c	c02.c
+c03	C	rev_strchr	char *rev_strchr(const char *s, int c)	-	solutions/serie-c/ex03/rev_strchr.c	c03.c
+c04	C	rev_memset	void *rev_memset(void *b, int c, size_t n)	-	solutions/serie-c/ex04/rev_memset.c	c04.c
+c05	C	rev_memcpy	void *rev_memcpy(void *dst, const void *src, size_t n)	-	solutions/serie-c/ex05/rev_memcpy.c	c05.c
+c06	C	rev_memmove	void *rev_memmove(void *dst, const void *src, size_t n)	-	solutions/serie-c/ex06/rev_memmove.c	c06.c
+c07	C	rev_strdup	char *rev_strdup(const char *s)	malloc,librev	solutions/serie-c/ex07/rev_strdup.c	c07.c
+c08	C	rev_atoi	int rev_atoi(const char *s)	-	solutions/serie-c/ex08/rev_atoi.c	c08.c
+d00	D	rev_putbits	void rev_putbits(unsigned int n)	write,librev	solutions/serie-d/ex00/rev_putbits.c	d00.c
+d01	D	rev_swap_bytes	unsigned int rev_swap_bytes(unsigned int n)	-	solutions/serie-d/ex01/rev_swap_bytes.c	d01.c
+d02	D	rev_popcount	int rev_popcount(unsigned int n)	-	solutions/serie-d/ex02/rev_popcount.c	d02.c
+d03	D	rev_hexdump	void rev_hexdump(const void *p, size_t n)	write,librev	solutions/serie-d/ex03/rev_hexdump.c	d03.c
+e00	E	rev_substr	char *rev_substr(const char *s, unsigned int debut, size_t len)	malloc,librev	solutions/serie-e/ex00/rev_substr.c	e00.c
+e01	E	rev_strjoin	char *rev_strjoin(const char *a, const char *b)	malloc,librev	solutions/serie-e/ex01/rev_strjoin.c	e01.c
+e02	E	rev_split	char **rev_split(const char *s, char sep)	malloc,free,librev	solutions/serie-e/ex02/rev_split.c	e02.c
+e03	E	rev_lstnew	t_liste *rev_lstnew(void *contenu)	malloc	solutions/serie-e/ex03/rev_lstnew.c	e03.c
+e04	E	rev_lstadd_back	void rev_lstadd_back(t_liste **liste, t_liste *nouveau)	-	solutions/serie-e/ex04/rev_lstadd_back.c	e04.c
+e05	E	rev_lstsize	int rev_lstsize(t_liste *liste)	-	solutions/serie-e/ex05/rev_lstsize.c	e05.c
+e06	E	rev_lstclear	void rev_lstclear(t_liste **liste, void (*liberer)(void *))	free,librev	solutions/serie-e/ex06/rev_lstclear.c	e06.c
+e07	E	rev_lstmap	t_liste *rev_lstmap(t_liste *liste, void *(*f)(void *), void (*liberer)(void *))	malloc,free,librev	solutions/serie-e/ex07/rev_lstmap.c	e07.c
+f00	F	rev_xor_buf	void rev_xor_buf(void *buf, size_t n, const void *cle, size_t taille_cle)	-	solutions/serie-f/ex00/rev_xor_buf.c	f00.c
+f01	F	rev_rotn	void rev_rotn(char *s, int n)	librev	solutions/serie-f/ex01/rev_rotn.c	f01.c
+f02	F	rev_base64_encode	size_t rev_base64_encode(const void *src, size_t n, char *dst, size_t max)	-	solutions/serie-f/ex02/rev_base64_encode.c	f02.c
+f03	F	rev_base64_decode	size_t rev_base64_decode(const char *src, void *dst, size_t max)	-	solutions/serie-f/ex03/rev_base64_decode.c	f03.c
+f04	F	rev_crc32	unsigned int rev_crc32(const void *buf, size_t n)	-	solutions/serie-f/ex04/rev_crc32.c	f04.c
+g00	G	rev_printf	int rev_printf(const char *format, ...)	write,malloc,free,librev	solutions/serie-g/ex00/rev_printf.c	g00.c
