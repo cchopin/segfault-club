@@ -42,4 +42,33 @@ unsigned int    rev_swap_bytes(unsigned int n);
 int             rev_popcount(unsigned int n);
 void            rev_hexdump(const void *p, size_t n);
 
+/* --- serie E : allocation, decoupage, liste chainee --- */
+
+typedef struct s_liste {
+    void            *contenu;
+    struct s_liste  *suivant;
+}   t_liste;
+
+char           *rev_substr(const char *s, unsigned int debut, size_t len);
+char           *rev_strjoin(const char *a, const char *b);
+char          **rev_split(const char *s, char sep);
+
+t_liste        *rev_lstnew(void *contenu);
+void            rev_lstadd_back(t_liste **liste, t_liste *nouveau);
+int             rev_lstsize(t_liste *liste);
+void            rev_lstclear(t_liste **liste, void (*liberer)(void *));
+t_liste        *rev_lstmap(t_liste *liste, void *(*f)(void *), void (*liberer)(void *));
+
+/* --- serie F : outillage d'analyste --- */
+
+void            rev_xor_buf(void *buf, size_t n, const void *cle, size_t taille_cle);
+void            rev_rotn(char *s, int n);
+size_t          rev_base64_encode(const void *src, size_t n, char *dst, size_t max);
+size_t          rev_base64_decode(const char *src, void *dst, size_t max);
+unsigned int    rev_crc32(const void *buf, size_t n);
+
+/* --- projet : la sortie formatee, ecrite a la main --- */
+
+int             rev_printf(const char *format, ...);
+
 #endif
