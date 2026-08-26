@@ -1,0 +1,15 @@
+# binaires et objets produits par les exercices
+*.o
+*.a
+*.s
+*.i
+a.out
+*.dSYM/
+
+# executables sans extension issus des tests
+/solutions/**/test_*
+!/solutions/**/*.c
+
+# divers
+.DS_Store
+*~
