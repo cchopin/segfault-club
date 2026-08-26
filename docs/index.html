@@ -238,7 +238,7 @@ code {
   font-family: var(--f-mono);
   font-size: .84em;
   background: var(--sunk);
-  padding: .1em .35em;
+  padding: .08em .26em;
   border-radius: 3px;
   color: var(--ink);
 }
@@ -338,14 +338,15 @@ h2.block-title {
   padding-top: 1rem;
   margin-bottom: 2.5rem;
   display: grid;
-  grid-template-columns: var(--gutter) 1fr;
+  grid-template-columns: 6.9rem 1fr;
   gap: 0 1rem;
   align-items: start;
 }
 
 .chapter-head .mnum {
   font-family: var(--f-mono);
-  font-size: .76rem;
+  font-size: .72rem;
+  white-space: nowrap;
   font-weight: 600;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -528,6 +529,9 @@ pre code { background: none; padding: 0; font-size: inherit; }
   white-space: pre;
 }
 
+.serie-list li > code,
+.serie-list li > .spec { grid-column: 2; }
+
 .serie-list .spec { display: block; font-size: .9rem; color: var(--ink-2); line-height: 1.42; }
 
 /* ---------- tables ---------- */
@@ -693,6 +697,10 @@ td code { font-size: .8em; white-space: nowrap; background: none; padding: 0; co
   body { font-size: 17px; }
   .lesson, .chapter-head { gap: 0 .7rem; }
   .serie-list li { grid-template-columns: 1fr; gap: .15rem; }
+  .serie-list li > code,
+  .serie-list li > .spec { grid-column: 1; }
+  .chapter-head { grid-template-columns: var(--gutter) 1fr; }
+  .chapter-head .mnum { white-space: normal; }
 }
 
 @media (prefers-reduced-motion: reduce) {
