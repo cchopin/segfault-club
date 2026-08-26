@@ -1,0 +1,8 @@
+# id	serie	titre	binaire	mode	param	rendu
+# modes : reponse (soumettre un mot de passe), keygen (generateur de cles),
+#         patch (binaire modifie), fichier (donnees fabriquees)
+an00	H	Mot de passe en clair	crackmes/cm00	reponse	-	solutions/analyse/ex00/reponse.txt
+an01	H	Mot de passe chiffre par XOR	crackmes/cm01	reponse	-	solutions/analyse/ex01/reponse.txt
+an02	H	Generateur de cles	crackmes/cm02	keygen	200	solutions/analyse/ex02/keygen.c
+an03	H	Patch d'un octet	crackmes/cm03	patch	1	solutions/analyse/ex03/patch
+an04	H	Reconstruction d'un en-tete	crackmes/cm04	fichier	-	solutions/analyse/ex04/entete.bin
