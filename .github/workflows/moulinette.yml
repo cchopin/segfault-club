@@ -1,0 +1,37 @@
+name: moulinette
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Balayages exhaustifs (lent)"
+        type: boolean
+        default: false
+
+# Le declencheur est `pull_request` et non `pull_request_target` : le code
+# soumis par un tiers est compile et execute, il ne doit donc jamais avoir
+# acces aux secrets du depot.
+permissions:
+  contents: read
+
+jobs:
+  correction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer la chaine d'outils
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential binutils file
+
+      - name: Auto-test de la moulinette
+        run: ./moulinette/selftest.sh
+
+      - name: Corriger les solutions
+        env:
+          MOULI_FULL: ${{ inputs.full && '1' || '' }}
+        run: ./moulinette/moulinette.sh --no-color
